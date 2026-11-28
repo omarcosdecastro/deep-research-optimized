@@ -11,7 +11,7 @@ Stock multi-agent research prompts work well on clean demos, then break down on 
 - **Context fills up before synthesis starts.** When 3 to 5 parallel subagents fetch full pages and return raw text, the lead agent spends its context window reading dumps instead of reasoning. Here, workers return a fixed 4-part compact packet (`Findings`, `Counter-evidence`, `Gaps`, `Sources`), read only relevant sections of long PDFs or specs, and use search/APIs before launching heavy `browser` sessions.
 - **Search snippets and syndicated mirrors distort conclusions.** Snippets strip caveats, and five articles quoting the same press release look like five independent sources. Here, material claims require primary-source verification, mirrors of the same origin collapse to one source, and volatile facts (benchmarks, pricing, releases) require dated sources under 18 months old.
 - **Comparisons skew one-sided and slow workers block the run.** Major comparisons include a dedicated counter-evidence track. If one worker stalls while the others finish, the lead agent cancels the straggler and moves on; if a wave hits paywalls or rate limits, it degrades to verified partial findings and lists what is missing in `Unresolved`.
-- **Predictable triggering across models and editors.** Explicit `Use When` and `Do Not Use When` boundaries keep the skill from firing on 1–2 search lookups or debugging tasks, while [`agents/openai.yaml`](skills/deep-research/agents/openai.yaml) enables implicit invocation across Codex, Claude Code, Cursor, Gemini CLI, and Antigravity. It adapts concurrency to model speed (3–5 tracks on fast models, 2–3 on high-thinking models) and falls back to sequential search when a host has no subagent tool.
+- **Predictable triggering across models and editors.** Explicit `Use When` and `Do Not Use When` boundaries keep the skill from firing on 1–2 search lookups or debugging tasks, while [`agents/openai.yaml`](skills/deep-research/agents/openai.yaml) enables implicit invocation across Antigravity, OpenCode, Codex, Claude Code, Cursor, and Gemini CLI. It adapts concurrency to model speed (3–5 tracks on fast models, 2–3 on high-thinking models) and falls back to sequential search when a host has no subagent tool.
 
 ## How It Works
 
@@ -61,6 +61,14 @@ agy plugin install https://github.com/omarcosdecastro/deep-research-optimized
 
 ```text
 /add-plugin omarcosdecastro/deep-research-optimized
+```
+
+### OpenCode
+
+Install via `skills` CLI or link `skills/deep-research` into `~/.config/opencode/skills/deep-research` (or `.opencode/skills/deep-research` per project):
+
+```sh
+npx skills add omarcosdecastro/deep-research-optimized --skill deep-research
 ```
 
 ### OpenAI Codex

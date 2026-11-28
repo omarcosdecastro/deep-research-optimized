@@ -16,5 +16,11 @@
     "verification",
     "citations",
     "ai"
+  ],
+  "skills": "./skills",
+  "suggestedPrompts": [
+    "Run deep research comparing SQLite, DuckDB, and Postgres for local analytics workloads",
+    "Survey recent production patterns for multi-agent retrieval and citation verification",
+    "Investigate the trade-offs between Passkeys and OAuth2 device flows with primary sources"
   ]
 }

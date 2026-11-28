@@ -2,7 +2,7 @@
 name: deep-research
 description: Use when the user asks for deep research, broad surveys, multi-angle investigations, exhaustive comparisons, or a long cited report on complex topics. Orchestrates parallel research and browser subagents to verify primary sources and synthesize grounded reports. Do not use for simple factual lookups, debugging, codebase-only questions, or quick social media scans.
 license: Apache-2.0
-compatibility: Any Agent Skills-compatible host with web search/fetch or research/browser subagent tools. Degrades cleanly to sequential direct search when subagents are unavailable.
+compatibility: Antigravity, OpenCode, Claude Code, Codex, Cursor, Gemini CLI, and any Agent Skills-compatible host with web search/fetch or research/browser subagent tools. Degrades cleanly to sequential direct search when subagents are unavailable.
 metadata:
   author: "Google Gemini (upstream) & Fork Contributors"
   origin: "fork-enhanced"
