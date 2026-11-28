@@ -1,6 +1,6 @@
 # What Changed in `deep-research` (Fork Enhancements)
 
-This document explains **what** was changed in `skills/deep-research` compared to upstream [`google-gemini/demolab`](https://github.com/google-gemini/demolab) (commit `6a5e364`), **why** each change was made, and **how** it works in practice.
+This document explains **what** was changed in `skills/deep-research` compared to upstream [`google-gemini/demolab`](https://github.com/google-gemini/demolab) (commit `6a5e364`), **why** each change was made, and **how** it works in practice. Unrelated skills from the upstream repository were removed so this fork stays focused on `deep-research`.
 
 ## Summary of Improvements
 

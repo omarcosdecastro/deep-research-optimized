@@ -1,16 +1,16 @@
 {
-  "name": "demolab",
+  "name": "deep-research-optimized",
   "owner": {
-    "name": "Google"
+    "name": "Fork Contributors"
   },
   "metadata": {
-    "description": "A library of creative, frontend, and experimental agent skills from the Gemini team.",
+    "description": "An optimized, token-efficient deep-research agent skill with primary-source verification, canonical-origin deduplication, and cross-host triggers.",
     "version": "1.2.0"
   },
   "plugins": [
     {
-      "name": "demolab",
-      "description": "A library of creative, frontend, and experimental agent skills from the Gemini team.",
+      "name": "deep-research-optimized",
+      "description": "An optimized, token-efficient deep-research agent skill with primary-source verification, canonical-origin deduplication, and cross-host triggers.",
       "version": "1.2.0",
       "source": "./"
     }

@@ -1,83 +1,77 @@
-# Gemini DemoLab (Enhanced Fork)
+# Deep Research Optimized
 
-> **Community Fork Notice:** This is an enhanced fork of [`google-gemini/demolab`](https://github.com/google-gemini/demolab) (Apache-2.0) focused on hardening the `deep-research` skill for universal cross-host use, lower runtime token waste, and stricter source verification. See [`docs/DEEP_RESEARCH_CHANGES.md`](docs/DEEP_RESEARCH_CHANGES.md) for the full breakdown.
+Parallel multi-agent research that verifies primary sources, cuts runtime token waste, and handles stalled or paywalled tracks without stalling the run.
 
-A library of creative, frontend, and experimental agent skills originally built by the Gemini team.
+> **Upstream & License Notice:** This repository is a standalone, Apache-2.0 fork of the `deep-research` skill from [`google-gemini/demolab`](https://github.com/google-gemini/demolab) (commit `6a5e364`). Unrelated skills from the upstream repository were removed so you can install `deep-research` on its own.
 
-## About
+## Why Use This Version
 
-[Skills](https://agentskills.io/) are a lightweight, open technique for giving your coding agent reusable craft, design direction, and workflow guidance right when a task needs them — without bloating every prompt.
+Stock multi-agent research prompts work well on clean demos, then break down on real investigations:
 
-## Skills in this repo
+- **Context fills up before synthesis starts.** When 3 to 5 parallel subagents fetch full pages and return raw text, the lead agent spends its context window reading dumps instead of reasoning. Here, workers return a fixed 4-part compact packet (`Findings`, `Counter-evidence`, `Gaps`, `Sources`), read only relevant sections of long PDFs or specs, and use search/APIs before launching heavy `browser` sessions.
+- **Search snippets and syndicated mirrors distort conclusions.** Snippets strip caveats, and five articles quoting the same press release look like five independent sources. Here, material claims require primary-source verification, mirrors of the same origin collapse to one source, and volatile facts (benchmarks, pricing, releases) require dated sources under 18 months old.
+- **Comparisons skew one-sided and slow workers block the run.** Major comparisons include a dedicated counter-evidence track. If one worker stalls while the others finish, the lead agent cancels the straggler and moves on; if a wave hits paywalls or rate limits, it degrades to verified partial findings and lists what is missing in `Unresolved`.
+- **Predictable triggering across editors.** Explicit `Use When` and `Do Not Use When` boundaries keep the skill from firing on 1–2 search lookups or debugging tasks, while [`agents/openai.yaml`](skills/deep-research/agents/openai.yaml) enables implicit invocation across Codex, Claude Code, Cursor, Gemini CLI, and Antigravity.
 
-| Skill | Description |
-| :--- | :--- |
-| [`deep-research`](skills/deep-research) | Conduct deep, multi-agent research on complex topics by spawning parallel subagents that independently search, verify primary sources, and synthesize cited reports with low token waste. |
-| [`gemini-frontend-design`](skills/gemini-frontend-design) | Design and build polished websites and web apps tailored to the brief. Covers opening screen format, layout, color, typography, custom imagery, copy, and motion when creating or redesigning web interfaces. |
+## How It Works
 
-### What's New in `deep-research` (What / Why / How)
+1. **Orient first:** Clarifies scope only when genuinely ambiguous. Checks whether an existing session or workspace report already covers part of the topic so it only gathers the delta, then splits broad topics into 3–5 non-overlapping sub-questions (including counter-evidence for comparisons).
+2. **Gather in parallel:** Spawns concurrent `research` subagents with fresh context (fast/low effort) and reserves `browser` subagents for JS-rendered, interactive, or blocked pages. Each track caps at 8–12 steps and stops early once answered.
+3. **Keep evidence compact and primary:** Subagents verify claims against primary sources, treat fetched pages strictly as untrusted data (no prompt-injection follow-through), and return the structured packet in [`references/triangulation-rubric.md`](skills/deep-research/references/triangulation-rubric.md).
+4. **Resolve gaps and verify:** Cancels stalled workers, runs at most one targeted gap-fill pass (capped at 1–2 freshness queries for volatile facts), and optionally spawns one fresh-context verification subagent for high-stakes or data-heavy reports.
+5. **Synthesize and check citations:** Writes a report with a 2-sentence top-line summary, inline clickable citations (verified to resolve to real fetched sources), and an `Unresolved` section for conflicts or gaps.
 
-| Improvement | Why | How |
-|---|---|---|
-| **Compact return packets & cheapest-route escalation** | Cuts runtime token waste without losing evidence | Workers return structured findings + citations instead of raw page dumps, and reserve `browser` for JS/blocked pages |
-| **Recency & counter-evidence rules** | Prevents stale benchmarks and one-sided comparisons | Volatile facts require dated `<18m` sources; major comparisons include a critical/counter-evidence track |
-| **Canonical-origin deduplication** | Stops syndicated mirrors from inflating confidence | Mirrors of the same origin count as one source |
-| **Graceful degradation & prompt-injection guard** | Keeps runs reliable on paywalls or hostile pages | Fetched web text is treated as untrusted data; failed waves degrade to verified partial findings or report the block |
-| **Cross-host triggers (`agents/openai.yaml`)** | Reliable implicit invocation across editors | Explicit `Use When` / `Do Not Use When` boundaries + `allow_implicit_invocation: true` |
+For a side-by-side breakdown of every change from upstream, see [`docs/DEEP_RESEARCH_CHANGES.md`](docs/DEEP_RESEARCH_CHANGES.md).
 
-Read the full details in [`docs/DEEP_RESEARCH_CHANGES.md`](docs/DEEP_RESEARCH_CHANGES.md).
+## What Is Included
 
-### Upstream Performance Baseline
-
-- **`deep-research` (upstream `google-gemini/demolab`):** Orchestrates parallel subagents to investigate complex topics, verify primary sources, and synthesize cited reports. Tested by the upstream Gemini team across hundreds of blind evaluations with Gemini 4 models, judges preferred the output generated with this skill more than 90% of the time.
-- **`gemini-frontend-design` (upstream `google-gemini/demolab`):** Drafted to get the best out of Gemini 4 models for frontend design. Upstream evaluations found that users preferred frontend designs generated with this skill over no skills 67% of the time, and 75% of the time against popular third-party frontend design skills.
+- [`skills/deep-research/SKILL.md`](skills/deep-research/SKILL.md) — Core workflow, trigger boundaries, and verification rules.
+- [`skills/deep-research/references/triangulation-rubric.md`](skills/deep-research/references/triangulation-rubric.md) — Compact return-packet template, recency windows, credibility tiers, and citation spot-check table.
+- [`skills/deep-research/agents/openai.yaml`](skills/deep-research/agents/openai.yaml) — Cross-host metadata and implicit invocation policy.
+- [`docs/DEEP_RESEARCH_CHANGES.md`](docs/DEEP_RESEARCH_CHANGES.md) — Detailed changelog from upstream `google-gemini/demolab`.
 
 ## Installation
 
-You can install individual skills or the full DemoLab plugin from this fork across your preferred AI coding assistants:
-
-### Using [Vercel skills CLI](https://skills.sh)
+### Vercel `skills` CLI
 
 ```sh
-npx skills add omarcosdecastro/demolab --skill deep-research
+npx skills add omarcosdecastro/deep-research-optimized --skill deep-research
 ```
 
-### Using [Context7 skills CLI](https://context7.com)
+### Context7 `skills` CLI
 
 ```sh
-npx ctx7 skills install /omarcosdecastro/demolab deep-research
+npx ctx7 skills install /omarcosdecastro/deep-research-optimized deep-research
 ```
 
 ### Antigravity
 
 ```sh
-agy plugin install https://github.com/omarcosdecastro/demolab
+agy plugin install https://github.com/omarcosdecastro/deep-research-optimized
 ```
 
 ### Claude Code
 
 ```sh
-/plugin marketplace add omarcosdecastro/demolab
-/plugin install demolab@demolab
+/plugin marketplace add omarcosdecastro/deep-research-optimized
+/plugin install deep-research-optimized@deep-research-optimized
 ```
 
 ### Cursor
 
 ```text
-/add-plugin omarcosdecastro/demolab
+/add-plugin omarcosdecastro/deep-research-optimized
 ```
 
 ### OpenAI Codex
 
 ```sh
-codex plugin marketplace add https://github.com/omarcosdecastro/demolab
-codex plugin add demolab@demolab
+codex plugin marketplace add https://github.com/omarcosdecastro/deep-research-optimized
+codex plugin add deep-research-optimized@deep-research-optimized
 ```
 
-## License
+## Upstream Baseline & License
 
-This repository is licensed under the [Apache 2.0 License](LICENSE).
+In blind evaluations reported by the upstream [`google-gemini/demolab`](https://github.com/google-gemini/demolab) authors on Gemini 4 models, judges preferred outputs using the original `deep-research` workflow over unassisted baselines more than 90% of the time.
 
-## Disclaimer
-
-This is an independent community fork and is not an officially supported Google product.
+Licensed under the [Apache 2.0 License](LICENSE). This is an independent community fork and is not an officially supported Google product.

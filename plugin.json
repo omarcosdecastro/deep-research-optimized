@@ -1,22 +1,20 @@
 {
-  "name": "demolab",
-  "displayName": "Gemini DemoLab",
+  "name": "deep-research-optimized",
+  "displayName": "Deep Research Optimized",
   "version": "1.2.0",
-  "description": "A library of creative, frontend, and experimental agent skills from the Gemini team.",
+  "description": "An optimized, token-efficient deep-research agent skill with primary-source verification, canonical-origin deduplication, and cross-host triggers.",
   "author": {
-    "name": "Google"
+    "name": "Fork Contributors (upstream: Google Gemini)"
   },
-  "repository": "https://github.com/omarcosdecastro/demolab",
+  "repository": "https://github.com/omarcosdecastro/deep-research-optimized",
   "license": "Apache-2.0",
   "keywords": [
-    "gemini",
-    "demolab",
     "deep-research",
     "research",
-    "frontend-design",
-    "web-design",
-    "ui",
+    "agents",
     "skills",
+    "verification",
+    "citations",
     "ai"
   ]
 }
