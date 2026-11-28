@@ -1,8 +1,8 @@
 # Deep Research Optimized
 
-Parallel multi-agent research that verifies primary sources, cuts runtime token waste, and handles stalled or paywalled tracks without stalling the run.
+Model-agnostic, parallel multi-agent research skill for any LLM or coding agent (Claude, GPT/Codex, Gemini, DeepSeek, or open-weight models). It verifies primary sources, cuts runtime token waste, and handles stalled or paywalled tracks without hanging the run.
 
-> **Upstream & License Notice:** This repository is a standalone, Apache-2.0 fork of the `deep-research` skill from [`google-gemini/demolab`](https://github.com/google-gemini/demolab) (commit `6a5e364`). Unrelated skills from the upstream repository were removed so you can install `deep-research` on its own.
+> **Upstream & License Notice:** This repository is a standalone, Apache-2.0 fork of the `deep-research` skill from [`google-gemini/demolab`](https://github.com/google-gemini/demolab) (commit `6a5e364`). Unrelated upstream skills were removed, and the workflow was generalized so any model and Agent Skills-compatible host can use `deep-research` on its own.
 
 ## Why Use This Version
 
@@ -11,7 +11,7 @@ Stock multi-agent research prompts work well on clean demos, then break down on 
 - **Context fills up before synthesis starts.** When 3 to 5 parallel subagents fetch full pages and return raw text, the lead agent spends its context window reading dumps instead of reasoning. Here, workers return a fixed 4-part compact packet (`Findings`, `Counter-evidence`, `Gaps`, `Sources`), read only relevant sections of long PDFs or specs, and use search/APIs before launching heavy `browser` sessions.
 - **Search snippets and syndicated mirrors distort conclusions.** Snippets strip caveats, and five articles quoting the same press release look like five independent sources. Here, material claims require primary-source verification, mirrors of the same origin collapse to one source, and volatile facts (benchmarks, pricing, releases) require dated sources under 18 months old.
 - **Comparisons skew one-sided and slow workers block the run.** Major comparisons include a dedicated counter-evidence track. If one worker stalls while the others finish, the lead agent cancels the straggler and moves on; if a wave hits paywalls or rate limits, it degrades to verified partial findings and lists what is missing in `Unresolved`.
-- **Predictable triggering across editors.** Explicit `Use When` and `Do Not Use When` boundaries keep the skill from firing on 1–2 search lookups or debugging tasks, while [`agents/openai.yaml`](skills/deep-research/agents/openai.yaml) enables implicit invocation across Codex, Claude Code, Cursor, Gemini CLI, and Antigravity.
+- **Predictable triggering across models and editors.** Explicit `Use When` and `Do Not Use When` boundaries keep the skill from firing on 1–2 search lookups or debugging tasks, while [`agents/openai.yaml`](skills/deep-research/agents/openai.yaml) enables implicit invocation across Codex, Claude Code, Cursor, Gemini CLI, and Antigravity. It adapts concurrency to model speed (3–5 tracks on fast models, 2–3 on high-thinking models) and falls back to sequential search when a host has no subagent tool.
 
 ## How It Works
 
