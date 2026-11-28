@@ -1,0 +1,16 @@
+interface:
+  display_name: "Deep Research"
+  short_description: "Parallel multi-agent research with primary-source verification and cited reports."
+  default_prompt: "Use $deep-research to investigate this topic with parallel research and browser subagents, verify claims against primary sources, and produce a concise citation-backed report with an Unresolved section for gaps or conflicts."
+policy:
+  allow_implicit_invocation: true
+tags:
+  - research
+  - deep-research
+  - survey
+  - comparison
+  - synthesis
+  - citations
+metadata:
+  version: 2.0.0
+  license: Apache-2.0
