@@ -1,0 +1,62 @@
+# Changelog
+
+All notable changes to this project. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [3.0.0] - 2026-11-29
+
+Each change below answers a failure measured in 2026 evaluations of deep
+research agents. [`docs/EVIDENCE.md`](docs/EVIDENCE.md) maps each change to
+its source.
+
+### Added
+
+- `scripts/check_citations.py`: offline citation integrity checks and optional
+  URL checks (`LIVE`, `DEAD`, `BLOCKED`, `UNKNOWN`, `STALE`,
+  `LIKELY_HALLUCINATED`). Standard library only.
+- Step 6 of the workflow: integrity, existence and support checks, with a
+  repair loop for dead or invented URLs.
+- Constraint ledger: the agent writes down the user's restrictions in step 1
+  and checks them in step 5.
+- Effort table: number of tracks and tool-call budget per question type.
+- Evidence binding: each finding carries a verbatim excerpt and a locator.
+- Claim calibration rules against overstated conclusions.
+- Rule to recompute derived numbers and show the calculation.
+- `references/source-playbook.md`: how to find and judge papers,
+  repositories, docs, datasets and news, with structured API routes.
+- `references/report-template.md`: constraint ledger, track brief and report
+  skeleton.
+- `CONTRADICTED` verdict and a claim error table in the triangulation rubric.
+- Tests for the checker and the package, a CI workflow, `NOTICE`,
+  `SECURITY.md` and an example report.
+
+### Changed
+
+- One version for the skill and every plugin manifest. Plugin manifests jump
+  from 1.2.0 to 3.0.0 to match the skill.
+- Author metadata now names the maintainer. Upstream attribution moved to
+  `metadata.upstream` and `NOTICE`.
+- `CONTRIBUTING.md` and `CODEOWNERS` now describe this project instead of the
+  upstream repository.
+- Preprints are Tier 2, labeled as preprints. Vendor benchmarks of their own
+  product are Tier 3.
+
+## [2.0.0] - 2026-11-28
+
+### Added
+
+- Compact track packet, recency windows, counter-evidence track, mirror
+  deduplication, graceful degradation, and the triangulation rubric.
+- `Use When` and `Do Not Use When` boundaries and `agents/openai.yaml`.
+
+## [1.0.0] - 2026-11-27
+
+- Upstream `deep-research` skill from
+  [`google-gemini/demolab`](https://github.com/google-gemini/demolab) at
+  commit `6a5e364`.
+
+[Unreleased]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/omarcosdecastro/deep-research-optimized/releases/tag/v3.0.0

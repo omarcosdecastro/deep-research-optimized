@@ -1,43 +1,85 @@
-# Research Protocols & High-Stakes Triangulation Rubric
+<!-- Author: Marcos de Castro · X/Twitter: @oMarcosdeCastro -->
 
-## 1. Compact Subagent Return Packet (Default)
+# Evidence Rules and Triangulation Rubric
 
-Subagents must return compact, decision-ready findings rather than raw page dumps:
+## 1. Compact Track Packet
+
+Each track returns this packet and nothing else. No raw page dumps.
 
 ```markdown
 ### Track: <assigned sub-question>
-- **Findings:** 2-4 concise bullets with exact numbers/quotes and inline [N] refs.
-- **Counter-evidence / caveats:** Any opposing view, limitation, or recency caveat.
-- **Gaps / blocked sources:** Unanswered items or paywalled/blocked URLs.
+- **Findings:**
+  - <claim, with its scope and conditions> [N]
+    - Evidence: "<verbatim excerpt, one or two sentences>" — <section, table or page>
+- **Counter-evidence / caveats:** <opposing results, limitations, recency caveats> [N]
+- **Gaps / blocked sources:** <unanswered items; paywalled, BLOCKED or UNKNOWN URLs>
 - **Sources:**
-  [N] Author/Org — Title — Canonical URL — Published/Accessed YYYY-MM-DD — Tier 1|2|3
+  [N] <Author or Org> — <Title> — <canonical URL> — Published YYYY-MM-DD (or Accessed YYYY-MM-DD) — Tier 1|2|3 — <paper|preprint|repo|docs|standard|dataset|news|forum>
 ```
+
+Rules:
+
+- A finding without an evidence excerpt is not reportable. Send it to `Gaps`.
+- Quote only what the claim needs. Keep each excerpt to one or two sentences.
+- For a preprint, cite the version you read (for example `v2`).
+- For a repository, add the last push date and the archived flag to the source line.
 
 ## 2. Recency Rules
 
-- **Volatile facts** (benchmarks, pricing, tooling, current releases): require recent sources (<18 months) with explicit publication or access dates.
-- **Foundational works** (seminal papers, RFCs, standards): valid regardless of age; mark as foundational.
-- **Intermediate claims**: up to 36 months when no newer primary source exists; note source age explicitly.
+- **Volatile facts** (benchmarks, prices, tools, releases, model versions, leaderboards): use sources from the last 18 months, with explicit publication or access dates.
+- **Foundational works** (seminal papers, RFCs, standards): valid at any age. Label them as foundational.
+- **Intermediate claims:** up to 36 months when no newer primary source exists. State the source age.
+- When a newer version of a paper, spec or doc exists, cite the newer one or explain why not.
 
 ## 3. Source Credibility Tiers
 
 | Tier | Label | Examples |
 |---|---|---|
-| 1 | Authoritative | Peer-reviewed papers, official documentation, standards/RFCs, established research labs, primary datasets |
-| 2 | Credible | Established company engineering blogs, conference talks, recognized practitioners with verifiable track records |
-| 3 | Supplementary | Personal blogs, forums (Reddit/HN), vendor marketing, undated or anonymous posts |
+| 1 | Authoritative | Peer-reviewed papers, official documentation and specs, standards and RFCs, primary datasets, the source code of the system under study |
+| 2 | Credible | Preprints (labeled as preprints), engineering blogs of established organizations, conference talks, maintainer statements in issues or changelogs, recognized practitioners with a verifiable record |
+| 3 | Supplementary | Personal blogs, forums, vendor marketing, vendor benchmarks of their own product, SEO listicles, AI-generated summaries, undated or anonymous posts |
+
+Tier describes the source, not the claim. A Tier 1 paper can still be wrong,
+outdated or off-scope for the question.
 
 ## 4. Confidence Labels (High-Stakes Reports)
 
-- `[High]`: 3+ independent origins agree, including at least one Tier 1 or Tier 2 source.
-- `[Medium]`: 2 independent origins agree, or 1 authoritative Tier 1 source, or 3+ Tier 3 origins (capped at Medium).
-- `[Low]`: Single non-Tier-1 source, snippet-only fallback, or limited evidence.
+- `[High]`: 3 or more independent origins agree, and at least one is Tier 1 or Tier 2.
+- `[Medium]`: 2 independent origins agree, or 1 Tier 1 source, or 3 or more Tier 3 origins (capped at Medium).
+- `[Low]`: 1 non-Tier-1 source, a snippet-only fallback, or limited evidence.
 
-Note: Mirrors, syndications, or articles quoting the same upstream report count as **one** origin, not independent corroboration.
+A credible source that contradicts the claim caps the label at `[Medium]` and
+puts the conflict in `Unresolved`. Mirrors, syndicated copies and articles that
+quote the same upstream report count as **one** origin.
 
-## 5. Citation Spot-Check Table (Step 4 Verification Subagent)
+## 5. Claim-Support Spot Check
 
-For high-stakes or data-heavy reports, send the 5-10 highest-impact claim-source pairs to a fresh-context verification subagent (default/session effort):
+For high-stakes or data-heavy reports, send the 5-10 highest-impact claim-source
+pairs to a fresh-context verifier at the session's default effort. The verifier
+opens each source and fills this table:
 
-| # | Claim (short) | Source | Rating (`SUPPORTED` / `PARTIAL` / `UNSUPPORTED`) | Notes |
+| # | Claim (short) | Source | Verdict | Evidence or reason |
 |---|---|---|---|---|
+
+Verdicts:
+
+- `SUPPORTED`: the source states the claim, with the same scope and numbers.
+- `PARTIAL`: the source supports a narrower or weaker version. Narrow the claim.
+- `UNSUPPORTED`: the source does not address the claim. Find support or remove the claim.
+- `CONTRADICTED`: the source states the opposite or a different number. Fix the claim and add the conflict to `Unresolved`.
+
+## 6. Claim Error Types
+
+Use these names in verifier notes and in the final adversarial pass.
+
+| Error | What it looks like |
+|---|---|
+| Fabrication | A source, quote, number or result that does not exist |
+| Misattribution | A real claim cited to a source that does not contain it |
+| Numeric distortion | A number changed, rounded, or taken from the wrong row, unit or condition |
+| Cherry-picked synthesis | Only the supporting results are reported |
+| Over-scope leap | A result on one dataset, model, region or period stated as general |
+| Claim smoothing | Hedged or conditional findings rewritten as firm conclusions |
+| Constraint neglect | A user restriction (time window, region, excluded source) ignored |
+| Propagation | A later track or the conclusion built on an earlier error |
+| Evidence under-use | Retrieved evidence ignored, often a minority or late-arriving finding |

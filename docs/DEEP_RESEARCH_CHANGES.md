@@ -1,19 +1,37 @@
-# What Changed in `deep-research` (Fork Enhancements)
+# What Changed from Upstream
 
-This document explains **what** was changed in `skills/deep-research` compared to upstream [`google-gemini/demolab`](https://github.com/google-gemini/demolab) (commit `6a5e364`), **why** each change was made, and **how** it works in practice. Unrelated skills from the upstream repository were removed so this fork stays focused on `deep-research`.
+This page compares `skills/deep-research` with the upstream skill in
+[`google-gemini/demolab`](https://github.com/google-gemini/demolab) at commit
+`6a5e364`. The upstream repository has not changed the skill since that
+commit (checked 2026-11-29). Unrelated upstream skills were removed so this
+project ships one skill.
 
-## Summary of Improvements
+For the evidence behind each change, see [EVIDENCE.md](EVIDENCE.md). For the
+release history, see [CHANGELOG.md](../CHANGELOG.md).
 
-| Area | What Changed | Why It Matters | How It Works |
-|---|---|---|---|
-| **Token Economy** | Added compact return packets, cheapest-route escalation, delta-first reuse, early stopping, and bounded document reads | Parallel multi-agent research can burn tens of thousands of tokens if workers dump raw pages or duplicate work | Subagents return a 4-part structured packet (`Findings`, `Counter-evidence`, `Gaps`, `Sources`), prefer search/API over full `browser` sessions, and stop once their sub-question is answered |
-| **Evidence & Recency** | Added tiered recency rules, counter-evidence requirements, and canonical-origin deduplication | Prevents stale benchmarks, one-sided comparisons, and counting syndicated mirrors as independent sources | Volatile facts require `<18 month` dated sources; major comparisons include a critical/counter-evidence track; mirrors collapse to one origin |
-| **High-Stakes Verification** | Added optional [`references/triangulation-rubric.md`](../skills/deep-research/references/triangulation-rubric.md) + post-write citation check | Keeps the main `SKILL.md` lean for everyday runs while giving high-stakes reports a rigorous verification standard | Step 4 spawns one fresh-context verification subagent only for high-stakes or data-heavy reports; Step 5 verifies all inline citations resolve |
-| **Resilience & Security** | Added graceful degradation on wave/paywall failures and untrusted-web-data boundaries | External web pages can contain prompt injections, paywalls, or rate limits that stall or derail naive runs | Fetched content is treated strictly as untrusted data; if a wave fails or hits paywalls, the agent degrades gracefully to verified partial findings or reports the block |
-| **Cross-Host Triggers** | Added `Use When` / `Do Not Use When` boundaries and `agents/openai.yaml` (`allow_implicit_invocation: true`) | Ensures the skill triggers reliably across Codex, Claude Code, Cursor, Gemini CLI, and Antigravity without hijacking simple lookups | Explicit positive/negative boundaries prevent activation on 1-2 search lookups, debugging, or codebase-only questions |
+## Side by side
 
-## Design Principles
+| Stage | Upstream 1.0.0 | This project 3.0.0 |
+|---|---|---|
+| Scope | Clarify only if ambiguous; 3–5 sub-questions | Same, plus a constraint ledger that step 5 checks again |
+| Effort | Narrow lookups use at most 2 subagents | Effort table by question type, with tool-call budgets and a token-cost warning |
+| Briefs | Angle, time frame, source scope, budget | Full brief: objective, boundaries, constraints, source routes, recency, budget, return format |
+| Sources | "Verify against primary sources" | Source playbook for papers, repos, docs, datasets and news, with structured API routes |
+| Evidence | Exact quotes for key numbers | Evidence binding for every finding: excerpt, locator, date. Derived numbers recomputed |
+| Return format | Partial findings plus gaps | Compact track packet with counter-evidence, gaps and tiered sources |
+| Comparisons | Not specified | Required counter-evidence track; minority findings stay visible |
+| Duplicates | Not specified | Mirrors and syndicated copies count as one origin |
+| Writing | Simplified Technical English, citations, summary, `Unresolved` | Same, plus calibration rules against overstated claims |
+| Verification | Optional verifier for high-stakes reports | Step 6: integrity, URL existence with a repair loop, claim-support spot check with four verdicts |
+| Tooling | None | `scripts/check_citations.py`, tests and CI |
+| Safety | Not stated | Fetched content is data; no code from researched repos is run |
 
-1. **Preserve upstream speed:** Clear prompts still execute without a forced clarification pause.
-2. **Progressive disclosure:** `SKILL.md` stays concise (~100 lines); the detailed triangulation rubric lives in `references/triangulation-rubric.md` and loads only when needed.
-3. **Host-agnostic:** Works with `research` and `browser` subagents when available, and degrades cleanly to sequential direct search when subagent tools are absent.
+## Design principles
+
+1. **Keep upstream speed.** A clear prompt still runs without a clarification pause.
+2. **Progressive disclosure.** `SKILL.md` holds the workflow. Templates, the
+   rubric and the source playbook load only when a step links to them.
+3. **Host-neutral.** The skill uses subagents when the host has them and runs
+   the same tracks in sequence when it does not.
+4. **Measured failures first.** A rule enters the skill when a published
+   evaluation shows the failure it prevents.
