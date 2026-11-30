@@ -1,26 +1,29 @@
 {
   "name": "deep-research-optimized",
   "displayName": "Deep Research Optimized",
-  "version": "1.2.0",
-  "description": "An optimized, token-efficient deep-research agent skill with primary-source verification, canonical-origin deduplication, and cross-host triggers.",
+  "version": "3.0.0",
+  "description": "Deep research skill for any AI agent: parallel research tracks, claim-level evidence from primary sources, and citations checked for existence and support before delivery.",
   "author": {
-    "name": "Fork Contributors (upstream: Google Gemini)"
+    "name": "Marcos de Castro",
+    "url": "https://github.com/omarcosdecastro"
   },
   "repository": "https://github.com/omarcosdecastro/deep-research-optimized",
   "license": "Apache-2.0",
   "keywords": [
     "deep-research",
     "research",
-    "agents",
-    "skills",
-    "verification",
+    "agent-skills",
+    "literature-review",
     "citations",
-    "ai"
+    "fact-checking",
+    "verification",
+    "multi-agent"
   ],
   "skills": "./skills",
   "suggestedPrompts": [
     "Run deep research comparing SQLite, DuckDB, and Postgres for local analytics workloads",
     "Survey recent production patterns for multi-agent retrieval and citation verification",
     "Investigate the trade-offs between Passkeys and OAuth2 device flows with primary sources"
-  ]
+  ],
+  "homepage": "https://github.com/omarcosdecastro/deep-research-optimized"
 }

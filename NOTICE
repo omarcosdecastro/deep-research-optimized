@@ -1,0 +1,12 @@
+Deep Research Optimized
+Copyright 2026 Marcos de Castro
+
+This project is a modified version of the deep-research skill from
+google-gemini/demolab (https://github.com/google-gemini/demolab),
+commit 6a5e364114af46a31afd64f833a41e3d83271da6, licensed under the
+Apache License, Version 2.0.
+
+Changes from the upstream skill are listed in CHANGELOG.md and
+docs/DEEP_RESEARCH_CHANGES.md.
+
+This is an independent project. It is not an official Google product.

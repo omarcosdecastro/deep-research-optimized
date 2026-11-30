@@ -1,48 +1,49 @@
-# How to Contribute
+# Contributing
 
-We'd love to accept your patches, demos, skills, and contributions to this project.
+Thanks for helping improve Deep Research Optimized. Bug reports, failed
+research runs, and pull requests are all welcome.
 
-## Before You Begin
+## Report a failed run
 
-### Sign our Contributor License Agreement
+The most useful report is a research run that went wrong. Include:
 
-Contributions to this project must be accompanied by a [Contributor License Agreement](https://cla.developers.google.com/about) (CLA). You (or your employer) retain the copyright to your contribution; this simply gives us permission to use and redistribute your contributions as part of the project.
+1. The host and model (for example, Claude Code with a given model, or Codex).
+2. The prompt you used.
+3. What went wrong: an invented citation, a claim stronger than its source, a
+   stalled track, a skipped constraint.
+4. The report, or the part of it that shows the problem.
 
-If you or your current employer have already signed the Google CLA (even if it was for a different project), you probably don't need to do it again.
+## Change the skill
 
-Visit <https://cla.developers.google.com/> to see your current agreements or to sign a new one.
+1. Fork the repository and create a branch.
+2. Edit the files under [`skills/deep-research/`](skills/deep-research/).
+3. Run the checks:
 
-### Review our Community Guidelines
-
-This project follows [Google's Open Source Community Guidelines](https://opensource.google/conduct/).
-
-## Adding a Demo Skill
-
-1. Create a new directory under `skills/<skill-name>/` (or run `npx skills init skills/<skill-name>`).
-2. Add a `SKILL.md` with required `name` and `description` YAML frontmatter so it can be discovered and installed via [`npx skills`](https://github.com/vercel-labs/skills):
-   ```markdown
-   ---
-   name: my-demo-skill
-   description: Brief description of what this skill does and when to use it.
-   ---
-
-   # My Demo Skill
-
-   Instructions for the agent to follow when this skill is activated.
+   ```sh
+   python3 -m unittest discover -s tests -v
+   python3 skills/deep-research/scripts/check_citations.py docs/example-report.md --strict
    ```
-3. *(Optional)* Add a `README.md` inside `skills/<skill-name>/` with links to the demo post/video, the exact prompt used, and steps to reproduce, and place any helper scripts inside `skills/<skill-name>/scripts/`.
 
-## Contribution Process
+4. Add a line to [`CHANGELOG.md`](CHANGELOG.md) under `Unreleased`.
+5. Open a pull request that explains the failure the change fixes.
 
-### Code Reviews
+## Rules for skill files
 
-All submissions, including submissions by project members, require a pull request and at least one approving review before merging. Consult [GitHub Help](https://help.github.com/articles/about-pull-requests/) for more information on using pull requests.
+- **Stay host-neutral.** The skill must work in any Agent Skills host. Do not
+  add machine paths, private tools, or names of skills that only exist on
+  your computer. `tests/test_skill_package.py` checks for machine paths. To
+  also block your own private names, set
+  `DEEP_RESEARCH_DENYLIST="name-a|name-b"` when you run the tests.
+- **Keep `SKILL.md` small.** The spec recommends under 500 lines and about
+  5,000 tokens. Put details in `references/`.
+- **Back claims with evidence.** A change that claims better results should
+  link to the paper, benchmark or test run that shows it. See
+  [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
+- **Keep the scripts on the standard library.** No new dependencies.
+- **Bump versions together.** `SKILL.md`, `agents/openai.yaml` and every
+  plugin manifest carry the same version. The tests fail when they differ.
 
-### Submission Checklist
+## License
 
-Before opening a pull request, verify that your submission meets these requirements:
-
-1. **Google Copyright Header**: Include the standard Apache 2.0 copyright header (`Copyright 2026 Google LLC`, `SPDX-License-Identifier: Apache-2.0`) at the top of all source code and script files.
-2. **Public APIs Only**: Use only publicly available Gemini APIs and services.
-3. **No Secrets or Credentials**: Never commit API keys, `.env` files, or credentials.
-4. **No Internal References**: Do not include internal links, bug references, or internal hostnames in code, comments, prompts, or documentation.
+By contributing, you agree that your contribution is licensed under the
+[Apache License 2.0](LICENSE).
