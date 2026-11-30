@@ -8,6 +8,7 @@ import http.server
 import importlib.util
 import io
 import json
+import sys
 import tempfile
 import threading
 import unittest
@@ -20,6 +21,8 @@ SCRIPT = ROOT / "skills" / "deep-research" / "scripts" / "check_citations.py"
 spec = importlib.util.spec_from_file_location("check_citations", SCRIPT)
 cc = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
+# dataclasses resolve string annotations through sys.modules (Python 3.11-3.13).
+sys.modules[spec.name] = cc
 spec.loader.exec_module(cc)
 
 GOOD = """# Report
