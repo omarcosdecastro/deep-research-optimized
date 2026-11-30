@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a new rule, check or host
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What failure or gap does this solve? A failed run or a paper that measures it helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link the paper, benchmark or run that supports the change (see docs/EVIDENCE.md).

@@ -22,7 +22,7 @@ with any model.
 ## Quickstart
 
 ```sh
-npx skills add omarcosdecastro/deep-research-optimized --skill deep-research
+npx skills@1.9.1 add omarcosdecastro/deep-research-optimized --skill deep-research
 ```
 
 Then ask your agent:
@@ -140,16 +140,16 @@ method below installs that folder.
 
 ```sh
 # Current project
-npx skills add omarcosdecastro/deep-research-optimized --skill deep-research
+npx skills@1.9.1 add omarcosdecastro/deep-research-optimized --skill deep-research
 
 # All projects, one host (claude-code, codex, cursor, gemini-cli, opencode, antigravity)
-npx skills add omarcosdecastro/deep-research-optimized --skill deep-research -g -a claude-code
+npx skills@1.9.1 add omarcosdecastro/deep-research-optimized --skill deep-research -g -a claude-code
 ```
 
 Context7 alternative:
 
 ```sh
-npx ctx7 skills install /omarcosdecastro/deep-research-optimized deep-research
+npx ctx7@0.13.1 skills install /omarcosdecastro/deep-research-optimized deep-research
 ```
 
 </details>
@@ -196,7 +196,7 @@ agy plugin install https://github.com/omarcosdecastro/deep-research-optimized
 <summary><b>Gemini CLI</b></summary>
 
 ```sh
-npx skills add omarcosdecastro/deep-research-optimized --skill deep-research -g -a gemini-cli
+npx skills@1.9.1 add omarcosdecastro/deep-research-optimized --skill deep-research -g -a gemini-cli
 ```
 
 Or clone the repository and link the folder:
@@ -211,7 +211,7 @@ gemini skills link ./deep-research-optimized/skills/deep-research
 <summary><b>OpenCode</b></summary>
 
 ```sh
-npx skills add omarcosdecastro/deep-research-optimized --skill deep-research -g -a opencode
+npx skills@1.9.1 add omarcosdecastro/deep-research-optimized --skill deep-research -g -a opencode
 ```
 
 Or copy `skills/deep-research` to `~/.config/opencode/skills/deep-research`
@@ -261,7 +261,8 @@ tests/                             # checker and package tests (run in CI)
 
 Reports of failed research runs help the most. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for how to report one and how to run the
-checks. For security issues, see [SECURITY.md](SECURITY.md).
+checks. For security issues, see [SECURITY.md](SECURITY.md). Everyone in the
+project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License and attribution
 

@@ -6,6 +6,18 @@ All notable changes to this project. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `AGENTS.md` with the real test commands and repository rules, and a Copilot pointer to it.
+- `CODE_OF_CONDUCT.md`, issue forms (failed research run, checker bug, feature request) and a pull request template.
+- `.github/dependabot.yml` to keep the SHA-pinned actions current.
+- `llms.txt` with a map of the repository for language models.
+
+### Changed
+
+- README install commands pin `skills@1.9.1` and `ctx7@0.13.1` instead of the latest version.
+- The link test reads tracked files through `git ls-files`, so ignored local folders never affect it.
+
 ## [3.0.0] - 2026-11-29
 
 Each change below answers a failure measured in 2026 evaluations of deep

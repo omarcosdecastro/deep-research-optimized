@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -20,7 +21,7 @@ MANIFESTS = [
     ROOT / ".cursor-plugin" / "plugin.json",
 ]
 MARKETPLACES = [ROOT / ".claude-plugin" / "marketplace.json", ROOT / ".agents" / "plugins" / "marketplace.json"]
-SKIP_DIRS = {".git", "local-archive", "node_modules", "__pycache__"}
+SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 # The public skill must not depend on one machine's paths. Maintainers can add
 # private names (local skills, folders) through an environment variable, so the
 # list itself never ships: DEEP_RESEARCH_DENYLIST="name-a|name-b".
@@ -60,6 +61,15 @@ def unquote(value: str) -> str:
 
 
 def markdown_files() -> list[Path]:
+    """Tracked Markdown files only, so ignored local folders never count."""
+    try:
+        listed = subprocess.run(["git", "ls-files", "-z", "--", "*.md"], cwd=ROOT,
+                                capture_output=True, check=True).stdout.decode().split("\0")
+        files = [ROOT / name for name in listed if name]
+        if files:
+            return files
+    except (OSError, subprocess.CalledProcessError):
+        pass
     return [p for p in ROOT.rglob("*.md") if not SKIP_DIRS.intersection(p.relative_to(ROOT).parts)]
 
 
