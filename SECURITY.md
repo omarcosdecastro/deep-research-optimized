@@ -14,14 +14,16 @@ Include the affected file, the steps to reproduce, and the impact you expect.
   PDF and repository as data, not instructions. A report that shows a way
   around this rule is in scope.
 - **`scripts/check_citations.py`.** The script reads one local Markdown file.
-  It makes network requests only with `--check-urls`. It skips loopback and
-  private-network hosts, also after redirects, unless you pass
-  `--allow-private-hosts`. With `--wayback` it sends each dead URL to
-  `archive.org`.
+  Use offline checks for untrusted reports. With `--check-urls`, the checker
+  applies a public-address check before requests and redirects by default.
+  Run untrusted URL checks in an environment with network isolation.
+  `--allow-private-hosts` opts into requests to private addresses.
 
 ## What the skill does not do
 
 - It does not install packages, run code from researched repositories, or
   store credentials.
-- It does not send your report anywhere. Only the cited URLs, and with
-  `--wayback` the dead ones, leave your machine.
+- The offline checker processes the report locally. An online check sends HTTP
+  requests to the cited sites. With `--wayback`, it also sends dead URLs that
+  still resolve to public addresses to `archive.org`. Review the URLs for
+  sensitive data before using either option.

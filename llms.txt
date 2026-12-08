@@ -1,19 +1,20 @@
 # Deep Research Optimized
 
-> An Agent Skills package with one skill, `deep-research`. It splits a research question into parallel tracks, binds every claim to text from a primary source, and checks each citation (existence and support) before delivery. It includes a standard-library Python citation checker. License: Apache-2.0.
+> An Agent Skills package with one skill, `deep-research`. It plans focused investigations or parallel research tracks, binds claims to primary source passages, and preserves open questions. It includes a standard-library Python checker for citation integrity and optional URL status. Licensed under Apache-2.0.
 
 ## Skill
 
 - [SKILL.md](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/skills/deep-research/SKILL.md): the six-step workflow, rules, deliverable contract and definition of done
-- [report-template.md](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/skills/deep-research/references/report-template.md): constraint ledger, track brief and report skeleton
+- [report-template.md](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/skills/deep-research/references/report-template.md): constraint ledger, track brief, focused investigation and report skeleton
 - [source-playbook.md](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/skills/deep-research/references/source-playbook.md): how to find and judge papers, repositories, docs, datasets and news
 - [triangulation-rubric.md](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/skills/deep-research/references/triangulation-rubric.md): track packet, credibility tiers, confidence labels and claim-support verdicts
 - [check_citations.py](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/skills/deep-research/scripts/check_citations.py): citation integrity and URL status checker
 
 ## Docs
 
-- [README](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/README.md): install for each host and how the workflow runs
-- [EVIDENCE.md](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/docs/EVIDENCE.md): the published measurements behind each rule
+- [README](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/README.md): overview, example and quick start
+- [Usage guide](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/docs/USAGE.md): installation and citation checker options
+- [EVIDENCE.md](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/docs/EVIDENCE.md): methods and evaluations behind the workflow
 - [Example report](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/docs/example-report.md): a short report in the skill's output format
 
 ## Optional

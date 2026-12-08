@@ -54,19 +54,29 @@ quote the same upstream report count as **one** origin.
 
 ## 5. Claim-Support Spot Check
 
-For high-stakes or data-heavy reports, send the 5-10 highest-impact claim-source
-pairs to a fresh-context verifier at the session's default effort. The verifier
-opens each source and fills this table:
+For high-stakes or data-heavy reports, select the 5-10 highest-impact claim-source
+pairs, or every pair if there are fewer. Use a fresh-context verifier at the session's
+default effort when available. Otherwise, reopen the sources in the current context
+and identify it as a self-check in the method note. The verifier fills this table:
 
 | # | Claim (short) | Source | Verdict | Evidence or reason |
 |---|---|---|---|---|
 
-Verdicts:
+Check access to the relevant text before judging what the source says. Apply the first matching row.
 
-- `SUPPORTED`: the source states the claim, with the same scope and numbers.
-- `PARTIAL`: the source supports a narrower or weaker version. Narrow the claim.
-- `UNSUPPORTED`: the source does not address the claim. Find support or remove the claim.
-- `CONTRADICTED`: the source states the opposite or a different number. Fix the claim and add the conflict to `Unresolved`.
+| Relevant text inspected? | What the source shows | Verdict | Action |
+|---|---|---|---|
+| No or unknown | Any apparent result | `UNVERIFIED` | Record why. Use an inspected source that supports the claim, or move the claim to `Unresolved`. |
+| Yes | The same claim, scope and values | `SUPPORTED` | Keep the claim and its evidence. |
+| Yes | A narrower or weaker claim | `PARTIAL` | Narrow the claim. |
+| Yes | A conflicting conclusion or a different number for the same measurement | `CONTRADICTED` | Correct the claim and record the conflict in `Unresolved`. |
+| Yes | No evidence that addresses the claim | `UNSUPPORTED` | Find support or remove the claim. |
+| Yes | The assessment of the passage is incomplete | `UNVERIFIED` | Record what is missing. Use an inspected source that supports the claim, or move the claim to `Unresolved`. |
+
+For example, if the source page opens but a paywalled supplement contains the
+required subgroup results, mark the pair `UNVERIFIED`. Count every selected pair
+in the method note. Give the assessed and supported counts. Count `UNVERIFIED`
+pairs among those selected, including when no pair could be assessed.
 
 ## 6. Claim Error Types
 

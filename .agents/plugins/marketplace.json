@@ -6,8 +6,8 @@
   "plugins": [
     {
       "name": "deep-research-optimized",
-      "version": "3.0.0",
-      "description": "Deep research skill for any AI agent: parallel research tracks, claim-level evidence from primary sources, and citations checked for existence and support before delivery.",
+      "version": "3.1.0",
+      "description": "An Agent Skill for focused investigations and parallel reviews, with evidence tied to claims and a Markdown citation checker.",
       "source": {
         "source": "local",
         "path": "./"

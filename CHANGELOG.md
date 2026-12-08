@@ -4,10 +4,15 @@ All notable changes to this project. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [3.1.0]
+
+Prepared for the next release.
 
 ### Added
 
+- A focused investigation route for testing a hypothesis against a plausible alternative. The brief names the available comparison and the report records inconclusive results.
+- An `UNVERIFIED` outcome for claim-source pairs whose relevant text cannot be inspected. The method records how many checks reached that outcome.
+- A usage guide for installation and citation checker options.
 - `AGENTS.md` with the real test commands and repository rules, and a Copilot pointer to it.
 - `CODE_OF_CONDUCT.md`, issue forms (failed research run, checker bug, feature request) and a pull request template.
 - `.github/dependabot.yml` to keep the SHA-pinned actions current.
@@ -15,8 +20,15 @@ All notable changes to this project. The format follows
 
 ### Changed
 
-- README install commands pin `skills@1.9.1` and `ctx7@0.13.1` instead of the latest version.
+- The README opens with a worked report and a runnable checker example. The README banner and social preview use the same visual identity.
+- The usage guide pins the optional installer to `skills@1.9.1`.
 - The link test reads tracked files through `git ls-files`, so ignored local folders never affect it.
+
+### Fixed
+
+- Report errors for missing citations, invalid numeric markers, malformed URLs, and invalid UTF-8. Read at most the report size limit plus one byte.
+- Match clickable citation URLs that contain parentheses. Confirm failed `HEAD` requests with `GET` before reporting an HTTP status.
+- Limit Internet Archive lookups to URLs that still resolve to public addresses.
 
 ## [3.0.0] - 2026-11-29
 
@@ -70,5 +82,4 @@ its source.
   [`google-gemini/demolab`](https://github.com/google-gemini/demolab) at
   commit `6a5e364`.
 
-[Unreleased]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.0.0...HEAD
 [3.0.0]: https://github.com/omarcosdecastro/deep-research-optimized/releases/tag/v3.0.0

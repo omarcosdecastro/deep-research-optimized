@@ -1,66 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
-  <title id="title">Deep Research Optimized</title>
-  <desc id="desc">A question splits into three research tracks, one of them for counter-evidence. The tracks meet at a citation check, which passes a report with numbered, verified sources.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+  <title id="title">A claim, its source, and the limit of the evidence</title>
+  <desc id="desc">Citation number one links a claim to a highlighted passage. A separate note records where its conclusions apply.</desc>
   <!-- Author: Marcos de Castro · X/Twitter: @oMarcosdeCastro -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a0f1e"/>
-      <stop offset="1" stop-color="#13203d"/>
-    </linearGradient>
-    <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="62" y1="0" x2="330" y2="0">
-      <stop offset="0" stop-color="#60a5fa"/>
-      <stop offset="1" stop-color="#2dd4bf"/>
-    </linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#adc9a5" stroke-opacity=".13"/>
     </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="m1 1 5 3-5 3" fill="none" stroke="#deff82" stroke-width="1.5"/>
+    </marker>
   </defs>
+  <rect x="1" y="1" width="1198" height="278" rx="20" fill="#10231c" stroke="#47715a" stroke-width="2"/>
+  <rect x="2" y="2" width="1196" height="276" rx="19" fill="url(#grid)"/>
 
-  <rect width="1280" height="360" rx="16" fill="url(#bg)"/>
-  <rect width="1280" height="360" rx="16" fill="url(#grid)"/>
-
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="72" y="112" fill="#2dd4bf" font-size="17" font-weight="600" letter-spacing="2.5">AGENT SKILL · ANY MODEL · ANY HOST</text>
-    <text x="72" y="178" fill="#f8fafc" font-size="56" font-weight="700" letter-spacing="-1">Deep Research Optimized</text>
-    <text x="72" y="226" fill="#cbd5e1" font-size="23">Parallel research tracks, evidence for every claim,</text>
-    <text x="72" y="258" fill="#cbd5e1" font-size="23">and citations checked before you read the report.</text>
+  <g fill="none" stroke="#deff82" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M355 143h78"/>
+    <path d="M755 143h78"/>
   </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="53">
+    <rect x="44" y="48" width="310" height="184" rx="7" fill="#f7f2df"/>
+    <text x="68" y="112" fill="#12261e">Claim</text>
+    <path d="M68 146h245m-245 20h218m-218 20h94" stroke="#466252" stroke-width="3"/>
+    <rect x="176" y="176" width="50" height="27" rx="2" fill="#deff82"/>
+    <text x="184" y="196" fill="#12261e" font-family="'Courier New', monospace" font-size="20" font-weight="bold">[1]</text>
 
-  <!-- Flow graphic: question -> tracks -> check -> report -->
-  <g transform="translate(756 0)" fill="none" stroke-linecap="round">
-    <circle cx="40" cy="180" r="22" fill="#1e293b" stroke="#60a5fa" stroke-width="3"/>
-    <text x="40" y="188" fill="#f8fafc" font-size="22" font-weight="700" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" stroke="none">?</text>
+    <rect x="444" y="48" width="310" height="184" rx="7" fill="#deff82"/>
+    <text x="468" y="112" fill="#12261e">Source</text>
+    <rect x="697" y="74" width="34" height="33" rx="3" fill="#182d22"/>
+    <text x="700" y="96" fill="#f7f2df" font-family="'Courier New', monospace" font-size="16" font-weight="bold">[1]</text>
+    <path d="M469 146h231m-231 45h186" stroke="#487055" stroke-width="3"/>
+    <rect x="464" y="154" width="219" height="24" rx="2" fill="#203b2d"/>
+    <path d="M476 166h193" stroke="#f7f2df" stroke-width="3"/>
 
-    <path d="M62 180 C110 180 110 100 160 100 H250 C300 100 300 180 330 180" stroke="url(#flow)" stroke-width="3"/>
-    <path d="M62 180 H330" stroke="url(#flow)" stroke-width="3"/>
-    <path d="M62 180 C110 180 110 260 160 260 H250 C300 260 300 180 330 180" stroke="#fbbf24" stroke-width="3" stroke-dasharray="2 9"/>
-
-    <g stroke="none">
-      <rect x="168" y="88" width="74" height="24" rx="12" fill="#1e3a5f"/>
-      <text x="205" y="105" fill="#bfdbfe" font-size="13" font-weight="600" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">track A</text>
-      <rect x="168" y="168" width="74" height="24" rx="12" fill="#134e4a"/>
-      <text x="205" y="185" fill="#99f6e4" font-size="13" font-weight="600" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">track B</text>
-      <rect x="141" y="248" width="128" height="24" rx="12" fill="#422006"/>
-      <text x="205" y="265" fill="#fde68a" font-size="13" font-weight="600" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">counter-evidence</text>
-    </g>
-
-    <path d="M330 152 L354 162 V184 C354 198 343 208 330 213 C317 208 306 198 306 184 V162 Z" fill="#0f2e2a" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M320 182 L327 189 L341 174" stroke="#34d399" stroke-width="3.5" stroke-linejoin="round"/>
-
-    <path d="M356 180 H382" stroke="#2dd4bf" stroke-width="3"/>
-    <rect x="386" y="118" width="96" height="124" rx="10" fill="#f8fafc" stroke="none"/>
-    <g stroke="#94a3b8" stroke-width="5">
-      <path d="M402 142 H466"/>
-      <path d="M402 160 H452"/>
-      <path d="M402 178 H460"/>
-    </g>
-    <g stroke="none" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">
-      <rect x="400" y="196" width="22" height="18" rx="4" fill="#ccfbf1"/>
-      <text x="411" y="209" fill="#0f766e" text-anchor="middle">1</text>
-      <rect x="426" y="196" width="22" height="18" rx="4" fill="#ccfbf1"/>
-      <text x="437" y="209" fill="#0f766e" text-anchor="middle">2</text>
-      <rect x="452" y="196" width="22" height="18" rx="4" fill="#ccfbf1"/>
-      <text x="463" y="209" fill="#0f766e" text-anchor="middle">3</text>
-    </g>
+    <rect x="844" y="48" width="312" height="184" rx="7" fill="#182f25" stroke="#a6caad" stroke-width="2"/>
+    <text x="869" y="112" fill="#f7f2df">Limit</text>
+    <path d="M871 140v55m0-35h18" fill="none" stroke="#ffc791" stroke-width="3"/>
+    <path d="M900 149h212m-212 20h176m-176 20h125" stroke="#a6caad" stroke-width="3" stroke-dasharray="5 4"/>
   </g>
 </svg>
