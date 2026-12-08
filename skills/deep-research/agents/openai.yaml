@@ -2,8 +2,8 @@
 # X/Twitter: @oMarcosdeCastro
 interface:
   display_name: "Deep Research"
-  short_description: "Parallel research tracks, claim-level evidence, and citations checked before delivery."
-  default_prompt: "Use $deep-research to investigate this topic: plan non-overlapping research tracks, verify each claim against primary sources, check that every citation exists and supports its claim, and deliver a cited report with an Unresolved section."
+  short_description: "Focused investigations, parallel reviews, and a checkable evidence trail."
+  default_prompt: "Use $deep-research to investigate this topic: choose a focused investigation or non-overlapping tracks. Bind claims to primary evidence, check citations, and deliver a report with an Unresolved section."
 policy:
   allow_implicit_invocation: true
 tags:
@@ -17,5 +17,5 @@ tags:
 metadata:
   author: "Marcos de Castro"
   x_twitter: "@oMarcosdeCastro"
-  version: "3.0.0"
+  version: "3.1.0"
   license: "Apache-2.0"

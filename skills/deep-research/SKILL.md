@@ -1,12 +1,12 @@
 ---
 name: deep-research
-description: Use when the user asks for deep research, a literature or state-of-the-art review, a broad survey, a multi-angle investigation, an exhaustive comparison (X vs Y vs Z), or a long cited report that needs papers, repositories, official docs and other primary sources. Plans parallel research tracks, binds every claim to source text, checks that each citation exists and supports its claim, and reports conflicts and gaps. Do not use for simple factual lookups, debugging, codebase-only questions, or quick social media scans.
+description: Use when the user asks for deep research, a focused investigation of a hypothesis, a literature or state-of-the-art review, a broad survey, a multi-angle investigation, or an exhaustive comparison that needs primary sources. Plans focused or parallel research tracks, binds claims to source text, checks citation integrity and support, and reports conflicts and gaps. Do not use for simple factual lookups, debugging, codebase-only questions, or quick social media scans.
 license: Apache-2.0
 compatibility: Any Agent Skills host with web search and fetch, such as Claude Code, Codex, Gemini CLI, Antigravity, OpenCode and Cursor. Uses research or browser subagents when the host has them and runs tracks in sequence when it does not. The optional citation checker needs Python 3.11 or later.
 metadata:
   author: "Marcos de Castro"
   x_twitter: "@oMarcosdeCastro"
-  version: "3.0.0"
+  version: "3.1.0"
   upstream: "google-gemini/demolab skills/deep-research at 6a5e364 (Apache-2.0), modified"
   invocation_mode: "model"
 ---
@@ -21,6 +21,7 @@ and support what they are cited for.
 
 ## Use When
 
+- The user wants a cited investigation of one hypothesis, a disputed explanation, or a claimed limit.
 - The user asks for deep research, a survey, a literature review, a state-of-the-art review, or a multi-angle investigation.
 - The user wants an exhaustive comparison of technologies, methods, products, papers or repositories.
 - The answer needs several independent search tracks and primary-source checks, not one or two lookups.
@@ -36,6 +37,7 @@ and support what they are cited for.
 - 1.0.0 (2026-11-27): upstream `google-gemini/demolab` `skills/deep-research` at commit `6a5e364`.
 - 2.0.0 (2026-11-28): compact track packets, recency windows, counter-evidence track, mirror deduplication, triangulation rubric.
 - 3.0.0 (2026-11-29): constraint ledger, effort table, evidence binding, claim calibration, recomputed numbers, `CONTRADICTED` verdict, source playbook, report template, and `scripts/check_citations.py`.
+- 3.1.0 adds a focused investigation route and improves citation-checker diagnostics.
 
 ## Inputs Expected
 
@@ -48,7 +50,7 @@ and support what they are cited for.
 - Never invent URLs, authors, dates, quotes, numbers or publication names.
 - Report paywalled, blocked or missing sources as gaps. Do not guess their content.
 - Never install or run code from a repository under research. Reading it is enough.
-- The citation checker proves that a URL resolves. It does not prove that the source supports the claim.
+- The citation checker reports URL reachability. Read the cited passage to assess claim support.
 - Parallelism depends on the host. Without subagent tools, tracks run in sequence.
 
 ## Primary Rule
@@ -70,11 +72,13 @@ Conflicts, gaps and single-origin claims go to `Unresolved`.
 | Question type | Tracks | Budget per track |
 |---|---|---|
 | Narrow lookup | none, answer directly, or 1 | 3-10 tool calls |
+| Focused investigation | 1, with a plausible alternative | Start within the narrow budget, expand only for a named evidence gap |
 | Direct comparison | 2-4 | 10-15 tool calls |
 | Broad survey or state of the art | 3-5 (2-3 on slow or high-thinking models) | 8-15 tool calls |
 
 - Multi-agent runs cost many times the tokens of a chat. More tool calls do not make citations more accurate. Stop a track when its sub-question is answered.
 - Split the topic into sub-questions that do not overlap. For a major comparison, add one counter-evidence track. For a fast-moving topic, add one recency track.
+- When the user wants to resolve one hypothesis, use the [focused investigation brief](references/report-template.md#focused-investigation-brief) to choose evidence that could distinguish it from a plausible alternative.
 
 ### 2. Brief and dispatch
 
@@ -112,6 +116,7 @@ Conflicts, gaps and single-origin claims go to `Unresolved`.
   - Use strong verbs such as "shows" or "proves" only when the source states the result that strongly.
   - Report disagreement between sources. Do not average it away.
   - Date every volatile fact: prices, benchmarks, versions, release status.
+- For a focused investigation, say which result changed the conclusion. If the evidence fits both explanations, name the missing comparison in `Unresolved`.
 - Write in plain technical language, or in the language the user asked for.
 - Check every row of the constraint ledger. State any deviation.
 

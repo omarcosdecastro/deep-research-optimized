@@ -12,10 +12,10 @@ Offline checks (always run):
   - each clickable marker [[N]](url) points at the URL listed for N
 
 Online checks (--check-urls): each URL becomes LIVE, DEAD, BLOCKED or UNKNOWN.
-With --wayback, a DEAD URL becomes STALE when the Internet Archive has a
-snapshot, and LIKELY_HALLUCINATED when it has none. The classes follow
-Rao, Wong and Callison-Burch, arXiv:2604.03173. A LIVE URL does not prove
-that the source supports the claim.
+With --wayback, a DEAD URL that still resolves to public addresses can become
+STALE when the Internet Archive has a snapshot or LIKELY_HALLUCINATED when
+it returns none. The classes follow Rao, Wong and Callison-Burch,
+arXiv:2604.03173. Read the cited passage to assess claim support.
 
 Exit status: 0 no errors, 1 errors found, 2 usage or input error.
 """
@@ -36,7 +36,8 @@ from pathlib import Path
 
 MAX_REPORT_BYTES = 5_000_000
 MAX_RANGE = 50
-USER_AGENT = "Mozilla/5.0 (compatible; citation-check/3.0)"
+MAX_CITATION_DIGITS = 18
+USER_AGENT = "Mozilla/5.0 (compatible; citation-check/3.1)"
 TRACKING_PARAMS = {"fbclid", "gclid", "mc_cid", "mc_eid", "ref", "ref_src"}
 SOURCE_NAMES = r"(sources|references|bibliography|works cited|fontes|refer[eê]ncias|referencias)"
 SOURCES_HEADING = re.compile(rf"^(#{{1,6}})\s*{SOURCE_NAMES}\b", re.IGNORECASE)
@@ -44,9 +45,10 @@ SOURCES_LABEL = re.compile(rf"^\s*(?:\*\*|__)?{SOURCE_NAMES}:?(?:\*\*|__)?:?\s*$
 HEADING = re.compile(r"^(#{1,6})\s")
 ENTRY = re.compile(r"^\s*(?:[-*]\s*)?\[(\d+)\]:?\s*(.*)$")
 NUMBERED_ENTRY = re.compile(r"^\s*(\d+)\.\s+(.*)$")
-URL = re.compile(r"https?://[^\s<>()\[\]\"']+(?:\([^\s<>()]*\)[^\s<>()\[\]\"']*)*")
+HTTP_URL_PATTERN = r"https?://[^\s<>()\[\]\"']+(?:\([^\s<>()]*\)[^\s<>()\[\]\"']*)*"
+URL = re.compile(HTTP_URL_PATTERN)
 DATE = re.compile(r"\b(?:19|20)\d{2}-\d{2}-\d{2}\b")
-CLICKABLE = re.compile(r"\[\[?(\d+)\]?\]\((https?://[^)\s]+)\)")
+CLICKABLE = re.compile(rf"\[\[?(\d+)\]?\]\(({HTTP_URL_PATTERN})\)")
 MARKER = re.compile(r"\[(\d+(?:\s*[,–-]\s*\d+)*)\](?![(:])")
 FENCE = re.compile(r"^\s*(```|~~~)")
 INLINE_CODE = re.compile(r"`[^`]*`")
@@ -98,17 +100,42 @@ def canonical_url(url: str) -> str:
     return f"{host}{path}" + (f"?{query_text}" if query_text else "")
 
 
+def parse_http_url(url: str) -> urllib.parse.SplitResult | None:
+    try:
+        parts = urllib.parse.urlsplit(url)
+        # Reading .port rejects malformed and out-of-range ports.
+        if parts.port == 0:
+            return None
+    except ValueError:
+        return None
+    if parts.scheme in {"http", "https"} and parts.hostname and parts.username is None:
+        return parts
+    return None
+
+
+def citation_number(value: str) -> int | None:
+    digits = value.lstrip("0") or "0"
+    if len(digits) <= MAX_CITATION_DIGITS:
+        return int(digits)
+    return None
+
+
 def expand(group: str) -> list[int]:
     numbers: list[int] = []
     for piece in re.split(r"\s*,\s*", group):
-        bounds = re.split(r"\s*[–-]\s*", piece)
-        if len(bounds) == 2 and all(bound.isdigit() for bound in bounds):
-            low, high = int(bounds[0]), int(bounds[1])
-            if low <= high and high - low < MAX_RANGE:
-                numbers.extend(range(low, high + 1))
-                continue
-        if piece.isdigit():
-            numbers.append(int(piece))
+        bounds = re.split(r"\s*[–-]\s*", piece.strip())
+        low = citation_number(bounds[0]) if bounds[0].isdecimal() else None
+        if low is None:
+            return []
+        if len(bounds) == 1:
+            numbers.append(low)
+            continue
+        if len(bounds) != 2 or not bounds[1].isdecimal():
+            return []
+        high = citation_number(bounds[1])
+        if high is None or not 0 <= high - low < MAX_RANGE:
+            return []
+        numbers.extend(range(low, high + 1))
     return numbers
 
 
@@ -138,22 +165,38 @@ def parse(text: str) -> Report:
         entry = ENTRY.match(line) or (NUMBERED_ENTRY.match(line) if sources_level else None)
         is_definition = bool(re.match(r"^\s*\[\d+\]:\s*https?://", line))
         if entry and (sources_level or is_definition):
-            add_source(report, int(entry.group(1)), entry.group(2), number)
+            citation = citation_number(entry.group(1))
+            if citation is None:
+                report.issues.append(Issue("error", "invalid_source_number", "source number is too long", number))
+            else:
+                add_source(report, citation, entry.group(2), number)
             continue
         if not sources_level:
             body_lines.append((number, line))
     for number, line in body_lines:
         scan = INLINE_CODE.sub("", line)
         for match in CLICKABLE.finditer(scan):
-            cited = int(match.group(1))
+            cited = citation_number(match.group(1))
+            if cited is None:
+                report.issues.append(Issue("error", "invalid_marker", "citation number is too long", number))
+                continue
             report.cited.setdefault(cited, number)
+            inline_url = match.group(2)
+            if not parse_http_url(inline_url):
+                report.issues.append(Issue("error", "invalid_url", f"[{cited}] has an invalid inline URL", number))
+                continue
             listed = report.sources.get(cited)
-            if listed and canonical_url(listed.url) != canonical_url(match.group(2)):
+            if listed and listed.url and canonical_url(listed.url) != canonical_url(inline_url):
                 report.issues.append(Issue(
                     "error", "link_mismatch",
-                    f"[{cited}] links to {match.group(2)} but Sources lists {listed.url}", number))
+                    f"[{cited}] links to {inline_url} but Sources lists {listed.url}", number))
+        scan = CLICKABLE.sub(" ", scan)
         for match in MARKER.finditer(scan):
-            for cited in expand(match.group(1)):
+            citations = expand(match.group(1))
+            if not citations:
+                detail = f"use numeric markers and ascending ranges of at most {MAX_RANGE} entries"
+                report.issues.append(Issue("error", "invalid_marker", detail, number))
+            for cited in citations:
                 report.cited.setdefault(cited, number)
     check_consistency(report, has_text=bool(text.strip()))
     return report
@@ -165,9 +208,12 @@ def add_source(report: Report, number: int, rest: str, line: int) -> None:
         return
     urls = URL.findall(rest)
     url = clean_url(urls[0]) if urls else ""
-    report.sources[number] = Source(number, url, line, rest.strip())
     if not url:
         report.issues.append(Issue("error", "no_url", f"[{number}] has no http(s) URL", line))
+    elif not parse_http_url(url):
+        report.issues.append(Issue("error", "invalid_url", f"[{number}] has an invalid source URL", line))
+        url = ""
+    report.sources[number] = Source(number, url, line, rest.strip())
     if not DATE.search(rest):
         report.issues.append(Issue("warning", "no_date", f"[{number}] has no YYYY-MM-DD date", line))
 
@@ -176,6 +222,8 @@ def check_consistency(report: Report, has_text: bool) -> None:
     if not has_text:
         report.issues.append(Issue("error", "empty_report", "the report is empty"))
         return
+    if not report.cited and not report.sources and not report.issues:
+        report.issues.append(Issue("error", "no_citations", "the report contains no numbered citations"))
     if report.cited and not report.sources:
         report.issues.append(Issue("error", "no_sources", "markers found but no Sources section"))
     for cited, line in sorted(report.cited.items()):
@@ -215,18 +263,18 @@ class PublicRedirects(urllib.request.HTTPRedirectHandler):
         self.allow_private = allow_private
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001
-        target = urllib.parse.urlsplit(newurl)
-        if target.scheme not in {"http", "https"}:
-            raise urllib.error.URLError(f"redirect to non-http scheme {target.scheme}")
+        target = parse_http_url(newurl)
+        if target is None:
+            raise urllib.error.URLError("redirect to an invalid HTTP(S) URL")
         if not self.allow_private and not is_public_host(target.hostname or ""):
             raise urllib.error.URLError("redirect to a non-public host")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def fetch_status(url: str, timeout: float, allow_private: bool) -> tuple[str, str]:
-    parts = urllib.parse.urlsplit(url)
-    if parts.scheme not in {"http", "https"} or not parts.hostname:
-        return "DEAD", "not an http(s) URL"
+    parts = parse_http_url(url)
+    if parts is None:
+        return "DEAD", "invalid HTTP(S) URL"
     try:
         if not allow_private and not is_public_host(parts.hostname):
             return "UNKNOWN", "skipped non-public host"
@@ -246,10 +294,10 @@ def fetch_status(url: str, timeout: float, allow_private: bool) -> tuple[str, st
         except urllib.error.HTTPError as error:
             error.close()
             last = f"HTTP {error.code}"
-            if error.code in (404, 410):
-                return "DEAD", last
             if method == "HEAD":
                 continue
+            if error.code in (404, 410):
+                return "DEAD", last
             if error.code in (401, 403, 429, 451):
                 return "BLOCKED", last
             return "UNKNOWN", last
@@ -260,10 +308,20 @@ def fetch_status(url: str, timeout: float, allow_private: bool) -> tuple[str, st
             last = str(reason)[:120]
             if method == "GET":
                 return "UNKNOWN", last
+        except ValueError:
+            return "UNKNOWN", "invalid request or redirect URL"
     return "UNKNOWN", last
 
 
 def wayback_has_snapshot(url: str, timeout: float) -> bool | None:
+    parts = parse_http_url(url)
+    if parts is None:
+        return None
+    try:
+        if not is_public_host(parts.hostname):
+            return None
+    except (socket.gaierror, UnicodeError):
+        return None
     query = urllib.parse.urlencode({"url": url})
     request = urllib.request.Request(
         f"https://archive.org/wayback/available?{query}", headers={"User-Agent": USER_AGENT})
@@ -332,11 +390,13 @@ def main(argv: list[str] | None = None) -> int:
 
     path = Path(args.report)
     try:
-        if path.stat().st_size > MAX_REPORT_BYTES:
+        with path.open("rb") as report_file:
+            data = report_file.read(MAX_REPORT_BYTES + 1)
+        if len(data) > MAX_REPORT_BYTES:
             print(f"error: {path} is larger than {MAX_REPORT_BYTES} bytes", file=sys.stderr)
             return 2
-        text = path.read_text(encoding="utf-8", errors="replace")
-    except OSError as error:
+        text = data.decode("utf-8")
+    except (OSError, UnicodeDecodeError) as error:
         print(f"error: cannot read {path}: {error}", file=sys.stderr)
         return 2
 

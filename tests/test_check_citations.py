@@ -113,6 +113,27 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(cc.expand("1-100000"), [])
         self.assertEqual(cc.expand("2, 4-6"), [2, 4, 5, 6])
 
+    def test_invalid_groups_and_long_identifiers_report_errors(self) -> None:
+        very_long = "9" * 4_301
+        report = cc.parse(f"A [1, 2–99]. B [3–1]. C [{very_long}].\n\n## Sources\n[{very_long}] Example https://example.org 2026-01-01\n")
+        self.assertEqual([issue.code for issue in report.issues].count("invalid_marker"), 3)
+        self.assertIn("invalid_source_number", codes(report))
+        self.assertEqual(report.cited, {})
+
+    def test_parenthesized_clickable_url_matches_source(self) -> None:
+        url = "https://en.wikipedia.org/wiki/Foo_(bar)"
+        text = f"A [[1]]({url})\n\n## Sources\n[1] Example {url} 2026-01-01\n"
+        self.assertEqual(cc.parse(text).issues, [])
+
+    def test_malformed_urls_rejected_before_network_access(self) -> None:
+        honest_url = "https://example.org/paper"
+        malformed = ("https://example.org:wrong/paper", "https://:443/path", "https://user@example.org/paper")
+        for url in malformed:
+            with self.subTest(url=url):
+                report = cc.parse(f"A [[1]]({url}) B [2].\n\n## Sources\n[1] {honest_url} 2026-01-01\n[2] {url} 2026-01-01\n")
+                self.assertEqual([issue.code for issue in report.issues], ["invalid_url", "invalid_url"])
+                self.assertFalse(report.sources[2].url)
+
 
 class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *args) -> None:  # silence test output
@@ -122,6 +143,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         codes_by_path = {"/ok": 200, "/missing": 404, "/gone": 410, "/blocked": 403, "/broken": 500}
         if self.path == "/head-not-allowed":
             code = 405 if self.command == "HEAD" else 200
+        elif self.path == "/head-not-found":
+            code = 404 if self.command == "HEAD" else 200
         elif self.path == "/redirect-ok":
             self.send_response(302)
             self.send_header("Location", "/ok")
@@ -159,6 +182,7 @@ class NetworkTests(unittest.TestCase):
         self.assertEqual(self.status("/blocked"), "BLOCKED")
         self.assertEqual(self.status("/broken"), "UNKNOWN")
         self.assertEqual(self.status("/head-not-allowed"), "LIVE")
+        self.assertEqual(self.status("/head-not-found"), "LIVE")
         self.assertEqual(self.status("/redirect-ok"), "LIVE")
 
     def test_private_hosts_are_skipped_by_default(self) -> None:
@@ -168,6 +192,11 @@ class NetworkTests(unittest.TestCase):
 
     def test_non_http_scheme_is_dead(self) -> None:
         self.assertEqual(cc.fetch_status("ftp://example.org/x", 5, False)[0], "DEAD")
+
+    def test_wayback_does_not_send_private_urls(self) -> None:
+        with mock.patch.object(cc.urllib.request, "urlopen") as open_url:
+            self.assertIsNone(cc.wayback_has_snapshot(self.base + "/missing", 5))
+        open_url.assert_not_called()
 
     def test_wayback_classification(self) -> None:
         text = f"A [1] B [2]\n\n## Sources\n[1] X — {self.base}/missing — 2026-01-01\n[2] Y — {self.base}/gone — 2026-01-01\n"
@@ -199,6 +228,20 @@ class CliTests(unittest.TestCase):
         text = "A [1]\n\n## Sources\n[1] X — https://a.example/1\n"
         self.assertEqual(self.run_cli(text)[0], 0)
         self.assertEqual(self.run_cli(text, "--strict")[0], 1)
+
+    def test_blank_and_uncited_reports_fail(self) -> None:
+        cases = {" \n\t": "empty_report", "A finding without any evidence.": "no_citations"}
+        for content, issue in cases.items():
+            with self.subTest(issue=issue):
+                code, output = self.run_cli(content, "--strict")
+                self.assertEqual(code, 1)
+                self.assertIn(issue, output)
+
+    def test_invalid_utf8_exits_two(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "invalid.md"
+            path.write_bytes(b"\xff")
+            self.assertEqual(cc.main([str(path)]), 2)
 
     def test_json_output(self) -> None:
         code, output = self.run_cli("Claim [2].\n\n## Sources\n[1] X — https://a.example/1 — 2026-01-01\n", "--json")
