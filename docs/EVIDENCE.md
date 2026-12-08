@@ -4,7 +4,7 @@ This page links the workflow to evaluations of research agents, methods for
 designing investigations, and the package format.
 
 Research began on 2026-11-29. arXiv entries are preprints. The focused
-investigation reference was reviewed on 2026-12-07.
+investigation and evidence-verdict references were reviewed on 2026-12-07.
 
 ## Sources and the rules they shaped
 
@@ -19,6 +19,7 @@ investigation reference was reviewed on 2026-12-07.
 | Asthana, Saksena, Sahu, [arXiv:2605.17554](https://arxiv.org/abs/2605.17554) (2026-05) | On expert consulting tasks, no agent reached the 80% verifier pass floor. Failures included fabricated data, unread files and cascading math errors.¹ | Never fill missing data. Recompute numbers and show the calculation. |
 | Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (2025-06, engineering blog) | Effort scaling (1 agent with 3–10 tool calls for simple facts; 2–4 subagents with 10–15 calls each for comparisons). Vague briefs made subagents repeat work. "Start wide, then narrow down." Multi-agent runs used about 15× the tokens of chat. | Effort table, track brief template, query craft, and the cost warning in step 1. |
 | John R. Platt, [Strong Inference](https://doi.org/10.1126/science.146.3642.347) (1964, *Science*, p. 347) | Proposes comparing alternative hypotheses and choosing a test with possible outcomes that help rule out a hypothesis. This is a methods essay. | The focused brief names a plausible rival and the evidence that could distinguish it. The report records when the available comparison leaves both explanations open. |
+| Thorne et al., [FEVER](https://aclanthology.org/N18-1074/) (2018, NAACL, §3.2) | Annotators could mark a claim as having insufficient information when the reference corpus could neither support nor refute it. | Step 6 applies the same principle to access. A claim-source pair stays `UNVERIFIED` when the reviewer cannot inspect the relevant text. The method counts those pairs explicitly. |
 | [Agent Skills specification](https://agentskills.io/specification) | `name` up to 64 characters, `description` up to 1,024, `compatibility` up to 500, string-only `metadata`, `SKILL.md` under 500 lines and about 5,000 tokens. | `tests/test_skill_package.py` checks every limit. |
 
 ¹ Read through a summarized fetch of the paper body, not only the abstract.

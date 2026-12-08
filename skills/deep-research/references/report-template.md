@@ -68,7 +68,8 @@ The citation checker expects one `[N]` entry per line under a heading named
 - Research date: YYYY-MM-DD
 - Tracks: <names>
 - Sources: <N> consulted, <M> cited (Tier 1: <a>, Tier 2: <b>, Tier 3: <c>)
-- Checks: citation integrity <pass or fail>; URLs <counts by status>; spot check <k of n SUPPORTED>
+- Checks: citation integrity <pass or fail>; URLs <counts by status>
+- Claim-support spot check: <selected>, <assessed from source text>, <SUPPORTED>, <UNVERIFIED>. Record the check method or state that no spot check was run.
 
 ## Unresolved
 

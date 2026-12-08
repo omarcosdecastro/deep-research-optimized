@@ -37,7 +37,7 @@ and support what they are cited for.
 - 1.0.0 (2026-11-27): upstream `google-gemini/demolab` `skills/deep-research` at commit `6a5e364`.
 - 2.0.0 (2026-11-28): compact track packets, recency windows, counter-evidence track, mirror deduplication, triangulation rubric.
 - 3.0.0 (2026-11-29): constraint ledger, effort table, evidence binding, claim calibration, recomputed numbers, `CONTRADICTED` verdict, source playbook, report template, and `scripts/check_citations.py`.
-- 3.1.0 adds a focused investigation route and improves citation-checker diagnostics.
+- 3.1.0 adds a focused investigation route, an `UNVERIFIED` outcome for unavailable evidence, and improved citation-checker diagnostics.
 
 ## Inputs Expected
 
@@ -124,7 +124,7 @@ Conflicts, gaps and single-origin claims go to `Unresolved`.
 
 1. **Integrity.** Each inline marker must resolve to a listed source, each listed source must be cited, and no source may appear twice. When Python is available, run `python3 scripts/check_citations.py REPORT.md --check-urls` from this skill's directory.
 2. **Existence.** Remove or replace each citation marked `DEAD` or `LIKELY_HALLUCINATED`, then run the check again. A replacement must be a source fetched in this run. List `BLOCKED` and `UNKNOWN` URLs in the method note.
-3. **Support.** For high-stakes or data-heavy reports, check the 5-10 highest-impact claim-source pairs with the spot-check table in [triangulation-rubric.md](references/triangulation-rubric.md). Use a fresh-context verifier when the host has one. Rewrite or remove `UNSUPPORTED` and `CONTRADICTED` claims. Narrow `PARTIAL` claims.
+3. **Support.** For high-stakes or data-heavy reports, use the spot-check table in [triangulation-rubric.md](references/triangulation-rubric.md). When the relevant text cannot be inspected, mark the pair `UNVERIFIED` and record the reason. Use an inspected source that supports the claim, or put the claim in `Unresolved`. Report all selected pairs in the method note.
 
 Write the report to the host's artifact or output directory when one exists.
 Otherwise reply directly. When you write a file, keep the chat reply to a

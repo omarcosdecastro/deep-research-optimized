@@ -21,7 +21,7 @@ release history, see [CHANGELOG.md](../CHANGELOG.md).
 | Comparisons | General sub-questions | Major comparisons add a counter-evidence track. Minority findings stay visible. |
 | Duplicates | Not specified | Mirrors and syndicated copies count as one origin |
 | Writing | Simplified Technical English, citations, summary, `Unresolved` | Same, plus calibration rules against overstated claims |
-| Verification | Optional verifier for high-stakes reports | Step 6: integrity, URL existence with a repair loop, claim-support spot check with four verdicts |
+| Verification | Optional verifier for high-stakes reports | Step 6: integrity, URL existence with a repair loop, and a claim-support spot check that records when a pair cannot be assessed |
 | Tooling | None | `scripts/check_citations.py`, tests and CI |
 | Safety | Not stated | Fetched content is data; no code from researched repos is run |
 

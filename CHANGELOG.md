@@ -11,6 +11,7 @@ Prepared for the next release.
 ### Added
 
 - A focused investigation route for testing a hypothesis against a plausible alternative. The brief names the available comparison and the report records inconclusive results.
+- An `UNVERIFIED` outcome for claim-source pairs whose relevant text cannot be inspected. The method records how many checks reached that outcome.
 - A usage guide for installation and citation checker options.
 - `AGENTS.md` with the real test commands and repository rules, and a Copilot pointer to it.
 - `CODE_OF_CONDUCT.md`, issue forms (failed research run, checker bug, feature request) and a pull request template.
