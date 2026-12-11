@@ -5,13 +5,13 @@ workflow for testing a hypothesis, comparing options, or reviewing a field.
 Each material finding records the source passage, where it appears, and what
 it supports.
 
-[Read the example report](docs/example-report.md) · [Try the checker](#try-the-checker) · [Install the skill](#install-the-skill)
+[Read the example report](docs/example-report.md) · [Try the checker](#quick-start) · [Install the skill](#install-the-skill)
 
 ![A cited claim leads to a marked source passage and a note about the limits of the evidence.](docs/assets/banner.svg)
 
 [![CI workflow status](https://github.com/omarcosdecastro/deep-research-optimized/actions/workflows/ci.yml/badge.svg)](https://github.com/omarcosdecastro/deep-research-optimized/actions/workflows/ci.yml)
 
-## What a research report gives you
+## How it works
 
 The [example report on citation reliability](docs/example-report.md) records
 a study's headline result and the limits of its evidence. You can
@@ -24,11 +24,11 @@ read the claim, follow its reference, and see where the evidence stops.
 | Claim support | The agent compares the claim with the cited passage and records the limits of the evidence. |
 
 The workflow counts mirrors as one source and preserves disagreements, blocked
-sources, and unanswered questions under **Unresolved**. The Python checker
-handles citation integrity and optional URL requests. The agent assesses what
-the source says.
+sources, and unanswered questions under **Unresolved**.
 
-## Try the checker
+<a name="try-the-checker"></a>
+
+## Quick start
 
 With Git and Python 3.11+, check the included report from a fresh clone.
 
@@ -99,10 +99,19 @@ flowchart TD
 
 </details>
 
+## Limitations
+
+The checker can confirm that a link responds. To check whether a source
+supports a claim, the agent must read the cited passage. When the passage
+is unavailable, the agent records the pair as `UNVERIFIED`.
+
+The studies in the [design notes](docs/EVIDENCE.md) informed the workflow.
+This version has no comparative benchmark.
+
 ## Project notes
 
 - [Read the skill](skills/deep-research/SKILL.md) and its [report template](skills/deep-research/references/report-template.md).
-- [See the sources behind the design](docs/EVIDENCE.md) and the [changes from upstream](docs/DEEP_RESEARCH_CHANGES.md). This version has no comparative benchmark.
+- [See what changed from the upstream skill](docs/DEEP_RESEARCH_CHANGES.md).
 - [Read the changelog](CHANGELOG.md), [report a failed run](CONTRIBUTING.md), or [report a vulnerability privately](SECURITY.md).
 
 [Apache License 2.0](LICENSE). Maintained by Marcos de Castro
