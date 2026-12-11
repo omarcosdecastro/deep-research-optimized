@@ -6,7 +6,7 @@ compatibility: Any Agent Skills host with web search and fetch, such as Claude C
 metadata:
   author: "Marcos de Castro"
   x_twitter: "@oMarcosdeCastro"
-  version: "3.2.0"
+  version: "3.2.1"
   upstream: "google-gemini/demolab skills/deep-research at 6a5e364 (Apache-2.0), modified"
   invocation_mode: "model"
 ---

@@ -6,8 +6,10 @@ All notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-11
+
 - Check more home path formats in the package tests without triggering a false alarm in the test source.
-- Pin a RepoKeel revision that checks the initialized submodule during `share check --strict`.
+- Pin RepoKeel 0.8.0 to check the initialized submodule during `share check --strict`.
 
 ## [3.2.0] - 2026-12-11
 
@@ -94,7 +96,8 @@ its source.
   [`google-gemini/demolab`](https://github.com/google-gemini/demolab) at
   commit `6a5e364`.
 
-[Unreleased]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.2.0...HEAD
+[Unreleased]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.2.1...HEAD
+[3.2.1]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.2.0...v3.2.1
 [3.2.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/omarcosdecastro/deep-research-optimized/releases/tag/v3.1.0
 [3.0.0]: https://github.com/omarcosdecastro/deep-research-optimized/releases/tag/v3.0.0

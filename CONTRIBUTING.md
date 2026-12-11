@@ -46,7 +46,7 @@ The most useful report is a research run that went wrong. Include:
 ## Optional repository checks
 
 The Python checker and skill work without RepoKeel. To review repository
-changes with the pinned [RepoKeel checkout](https://github.com/omarcosdecastro/repokeel/tree/9f6b6f5c40ffb037cdb0184aade189fc445ec250),
+changes with the pinned [RepoKeel checkout](https://github.com/omarcosdecastro/repokeel/tree/b419cdc5cf417c56aa92adc99e90d2f879c32c8e),
 run these commands from a trusted Git clone with Node.js 20 or later.
 
 ```sh

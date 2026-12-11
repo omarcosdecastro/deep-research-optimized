@@ -1,7 +1,7 @@
 {
   "name": "deep-research-optimized",
   "displayName": "Deep Research Optimized",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "An Agent Skill for focused investigations and parallel reviews, with evidence tied to claims and a Markdown citation checker.",
   "author": {
     "name": "Marcos de Castro",
