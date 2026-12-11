@@ -46,7 +46,7 @@ The most useful report is a research run that went wrong. Include:
 ## Optional repository checks
 
 The Python checker and skill work without RepoKeel. To review repository
-changes with the pinned [RepoKeel checkout](https://github.com/omarcosdecastro/repokeel/tree/bb1d907b1a76643756743172fec4c0b11140cf77),
+changes with the pinned [RepoKeel checkout](https://github.com/omarcosdecastro/repokeel/tree/b419cdc5cf417c56aa92adc99e90d2f879c32c8e),
 run these commands from a trusted Git clone with Node.js 20 or later.
 
 ```sh
@@ -58,11 +58,16 @@ For the full audit, use pnpm 10.33.0 to link the workspace packages.
 
 ```sh
 pnpm --dir tools/repokeel install --frozen-lockfile --offline --ignore-scripts
-node tools/repokeel/packages/cli/bin/repokeel.js audit --path .
+node tools/repokeel/packages/cli/bin/repokeel.js audit --path . --strict
+node tools/repokeel/packages/cli/bin/repokeel.js share check --path . --strict
 ```
 
-RepoKeel reports submodules separately in its sharing checks. Inspect the
-pinned checkout on its own before sharing changes to that dependency.
+The sharing check compares the committed pin, the staged pin and the
+checkout in `tools/repokeel`. It checks the pinned files, staged changes and
+working files. A missing checkout or a different commit fails strict mode.
+
+When reviewing a proposed pin, run the check from a separate, trusted
+RepoKeel checkout. Review the dependency change before running its code.
 
 ## License
 
