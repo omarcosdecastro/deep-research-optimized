@@ -25,7 +25,7 @@ SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 # The public skill must not depend on one machine's paths. Maintainers can add
 # private names (local skills, folders) through an environment variable, so the
 # list itself never ships: DEEP_RESEARCH_DENYLIST="name-a|name-b".
-MACHINE_PATHS = r"/Users/|/home/[a-z]|[A-Za-z]:\\Users\\|~/[A-Za-z]"
+MACHINE_PATHS = r"(?:/Users|/home|~)/|[A-Za-z]:[\\/](?i:Users)[\\/]"
 EXTRA = os.environ.get("DEEP_RESEARCH_DENYLIST", "").strip()
 LOCAL_ONLY = re.compile(MACHINE_PATHS + (f"|{EXTRA}" if EXTRA else ""))
 
@@ -105,6 +105,15 @@ class SpecTests(unittest.TestCase):
 
 
 class PackageTests(unittest.TestCase):
+    def test_machine_path_detection(self) -> None:
+        for root in ("/Users", "/home", "~", "C:/Users", "D:/users"):
+            path = "/".join((root, "9example", "notes.md"))
+            with self.subTest(root=root):
+                self.assertRegex(path, MACHINE_PATHS)
+                if ":" in root:
+                    self.assertRegex(path.replace("/", "\\"), MACHINE_PATHS)
+        self.assertNotRegex("references/report-template.md", MACHINE_PATHS)
+
     def test_versions_match(self) -> None:
         _, meta, _ = frontmatter(SKILL_MD)
         version = unquote(meta["version"])
