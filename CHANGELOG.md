@@ -4,9 +4,15 @@ All notable changes to this project. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [3.1.0]
+## [3.2.0] - Unreleased
 
-Prepared for the next release.
+- Review Markdown from standard input with `-`. JSON now includes each citation's source line and the lines that cite it.
+- Check numeric GitHub footnotes, calendar dates and links on nonstandard ports. Ignore inline code, images and fenced examples in the documented formats.
+- Report invalid network options, inconclusive DNS failures, malformed archive replies and skipped URL checks. Keep network requests optional.
+- Try a reproducible SQLite investigation and a report template that passes the offline checker.
+- Keep the entire `scripts/` directory when updating. The checker now loads `citation_http.py` from that folder.
+
+## [3.1.0] - 2026-12-07
 
 ### Added
 
@@ -82,4 +88,6 @@ its source.
   [`google-gemini/demolab`](https://github.com/google-gemini/demolab) at
   commit `6a5e364`.
 
+[3.2.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/omarcosdecastro/deep-research-optimized/releases/tag/v3.1.0
 [3.0.0]: https://github.com/omarcosdecastro/deep-research-optimized/releases/tag/v3.0.0

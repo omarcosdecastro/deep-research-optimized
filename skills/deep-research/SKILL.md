@@ -6,7 +6,7 @@ compatibility: Any Agent Skills host with web search and fetch, such as Claude C
 metadata:
   author: "Marcos de Castro"
   x_twitter: "@oMarcosdeCastro"
-  version: "3.1.0"
+  version: "3.2.0"
   upstream: "google-gemini/demolab skills/deep-research at 6a5e364 (Apache-2.0), modified"
   invocation_mode: "model"
 ---
@@ -38,6 +38,7 @@ and support what they are cited for.
 - 2.0.0 (2026-11-28): compact track packets, recency windows, counter-evidence track, mirror deduplication, triangulation rubric.
 - 3.0.0 (2026-11-29): constraint ledger, effort table, evidence binding, claim calibration, recomputed numbers, `CONTRADICTED` verdict, source playbook, report template, and `scripts/check_citations.py`.
 - 3.1.0 adds a focused investigation route, an `UNVERIFIED` outcome for unavailable evidence, and improved citation-checker diagnostics.
+- 3.2.0 adds offline-first review, numeric footnotes, piped input and a JSON citation index.
 
 ## Inputs Expected
 
@@ -65,7 +66,7 @@ Conflicts, gaps and single-origin claims go to `Unresolved`.
 
 - Restate the question in one line. Write a **constraint ledger** from the request: time window, region, audience, required or excluded sources, language, format, length. Step 5 checks it again.
 - Ask a question only when the ambiguity would change the plan. Otherwise proceed.
-- Reuse any report in the session or workspace that covers part of the topic. Gather only the missing part.
+- Use earlier reports as leads. Reopen the passages behind any claims you keep, verify their dates and fill the remaining gaps.
 - If the topic is new to you, run one broad search to map it.
 - Scale the effort to the question. Use the smallest row that can answer it:
 
@@ -122,8 +123,8 @@ Conflicts, gaps and single-origin claims go to `Unresolved`.
 
 ### 6. Verify citations before delivery
 
-1. **Integrity.** Each inline marker must resolve to a listed source, each listed source must be cited, and no source may appear twice. When Python is available, run `python3 scripts/check_citations.py REPORT.md --check-urls` from this skill's directory.
-2. **Existence.** Remove or replace each citation marked `DEAD` or `LIKELY_HALLUCINATED`, then run the check again. A replacement must be a source fetched in this run. List `BLOCKED` and `UNKNOWN` URLs in the method note.
+1. **Integrity.** Match each marker to a dated source and check for uncited or duplicate entries. From the skill directory, run `python3 scripts/check_citations.py REPORT.md --strict` offline. Use `--json` to locate each citation and source line. If Python or a report file is unavailable, check manually and state how you checked.
+2. **URL status.** Review destinations for sensitive data and untrusted links before making requests. Use `--check-urls` only for URLs safe to contact within the user's scope. Keep private reports offline. Use `--wayback` only when sharing the URLs with the Internet Archive is authorized. Record skipped checks and `BLOCKED`, `UNKNOWN`, `STALE` or `SKIPPED` results. Replace or remove `DEAD` and `LIKELY_HALLUCINATED` links using sources opened in this run. Repeat the integrity check after edits.
 3. **Support.** For high-stakes or data-heavy reports, use the spot-check table in [triangulation-rubric.md](references/triangulation-rubric.md). When the relevant text cannot be inspected, mark the pair `UNVERIFIED` and record the reason. Use an inspected source that supports the claim, or put the claim in `Unresolved`. Report all selected pairs in the method note.
 
 Write the report to the host's artifact or output directory when one exists.

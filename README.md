@@ -14,7 +14,7 @@ it supports.
 ## What a research report gives you
 
 The [example report on citation reliability](docs/example-report.md) records
-a study's headline result and an inconsistency in the same preprint. You can
+a study's headline result and the limits of its evidence. You can
 read the claim, follow its reference, and see where the evidence stops.
 
 | Check | What you can inspect |
@@ -42,8 +42,17 @@ python3 skills/deep-research/scripts/check_citations.py docs/example-report.md -
 4 sources, 4 cited, 0 errors, 0 warnings
 ```
 
-This check runs offline. For URL requests, JSON output, and report formatting,
-see the [usage guide](docs/USAGE.md#check-a-markdown-report).
+This check runs offline. To trace a citation back to every line that uses it,
+pipe a Markdown report into the checker and inspect the JSON citation index.
+
+```sh
+python3 skills/deep-research/scripts/check_citations.py - --json < docs/focused-investigation.md
+```
+
+The [SQLite investigation](docs/focused-investigation.md) shows what happens
+when two connections try to write to one database. You can repeat the check
+with Python. See the [usage guide](docs/USAGE.md#check-a-markdown-report)
+for URL checks and supported Markdown formats.
 
 ## Install the skill
 
