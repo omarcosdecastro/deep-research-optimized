@@ -6,6 +6,9 @@ All notable changes to this project. The format follows
 
 ## [Unreleased]
 
+- Check more home path formats in the package tests without triggering a false alarm in the test source.
+- Pin a RepoKeel revision that checks the initialized submodule during `share check --strict`.
+
 ## [3.2.0] - 2026-12-11
 
 - Review Markdown from standard input with `-`. JSON now includes each citation's source line and the lines that cite it.
