@@ -42,9 +42,10 @@ Add these fields to the track brief when one hypothesis drives the question.
 
 ## Report Skeleton
 
-The citation checker expects one `[N]` entry per line under a heading named
-`Sources` or `References`. Inline markers can be plain (`[1]`) or clickable
-(`[[1]](https://example.org/paper)`).
+Use one dated entry per line under `Sources` or `References`. Use clickable
+markers in the final report. For GitHub footnotes, pair `[^1]` with a
+`[^1]:` definition on its own line. The checker also accepts plain `[1]`
+markers in drafts. Replace the example URLs, dates and placeholders below.
 
 ```markdown
 # <Title>
@@ -55,8 +56,8 @@ The citation checker expects one `[N]` entry per line under a heading named
 
 ### <Theme 1>
 
-- <Claim, with its scope and conditions> [1]
-- <Claim with an exact number: "X rose from 12.0% to 15.6%" (+3.6 points; 15.6 - 12.0)> [2]
+- <Claim, with its scope and conditions> [[1]](https://example.org/study)
+- <Claim with an exact number: "X rose from 12.0% to 15.6%" (+3.6 points; 15.6 - 12.0)> [[2]](https://example.org/data)
 
 ### <Theme 2>
 
@@ -73,13 +74,13 @@ The citation checker expects one `[N]` entry per line under a heading named
 
 ## Unresolved
 
-- Conflict: <source A says x [3]; source B says y [4]>
+- Conflict: <describe any conflict between the cited findings>
 - Gap: <question no reachable source answered>
 - Blocked: <URL and status>
 - Single origin: <claim that rests on one origin>
 
 ## Sources
 
-[1] <Author or Org> — <Title> — <URL> — Published YYYY-MM-DD — Tier 1
-[2] <Author or Org> — <Title> — <URL> — Accessed YYYY-MM-DD — Tier 2
+[1] <Author or Org> — <Title> — https://example.org/study — Published 2025-01-01 — Tier 1
+[2] <Author or Org> — <Title> — https://example.org/data — Accessed 2025-02-01 — Tier 2
 ```

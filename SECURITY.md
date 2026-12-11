@@ -13,9 +13,10 @@ Include the affected file, the steps to reproduce, and the impact you expect.
 - **Prompt injection.** The skill tells the agent to treat every fetched page,
   PDF and repository as data, not instructions. A report that shows a way
   around this rule is in scope.
-- **`scripts/check_citations.py`.** The script reads one local Markdown file.
+- **`scripts/check_citations.py`.** The script reads a local Markdown file or standard input.
   Use offline checks for untrusted reports. With `--check-urls`, the checker
   applies a public-address check before requests and redirects by default.
+  Name resolution can change between a check and the actual connection.
   Run untrusted URL checks in an environment with network isolation.
   `--allow-private-hosts` opts into requests to private addresses.
 

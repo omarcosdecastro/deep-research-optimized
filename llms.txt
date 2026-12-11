@@ -16,6 +16,7 @@
 - [Usage guide](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/docs/USAGE.md): installation and citation checker options
 - [EVIDENCE.md](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/docs/EVIDENCE.md): methods and evaluations behind the workflow
 - [Example report](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/docs/example-report.md): a short report in the skill's output format
+- [Focused investigation](https://github.com/omarcosdecastro/deep-research-optimized/blob/main/docs/focused-investigation.md): a reproducible check of SQLite write concurrency
 
 ## Optional
 

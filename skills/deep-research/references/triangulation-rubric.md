@@ -46,7 +46,7 @@ outdated or off-scope for the question.
 
 - `[High]`: 3 or more independent origins agree, and at least one is Tier 1 or Tier 2.
 - `[Medium]`: 2 independent origins agree, or 1 Tier 1 source, or 3 or more Tier 3 origins (capped at Medium).
-- `[Low]`: 1 non-Tier-1 source, a snippet-only fallback, or limited evidence.
+- `[Low]`: 1 inspected non-Tier-1 source or limited direct evidence. Put snippet-only leads in `Gaps`.
 
 A credible source that contradicts the claim caps the label at `[Medium]` and
 puts the conflict in `Unresolved`. Mirrors, syndicated copies and articles that

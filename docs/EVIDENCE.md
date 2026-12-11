@@ -26,6 +26,23 @@ investigation and evidence-verdict references were reviewed on 2026-12-07.
 Treat the detail as reported by the paper, and check the paper before you
 cite it elsewhere.
 
+## Citation review in 3.2.0
+
+The offline pass checks the report before the agent decides which sites it
+can contact. The [security policy](../SECURITY.md) describes the data each
+online option sends. Python's [URL parsing guidance](https://docs.python.org/3.11/library/urllib.parse.html#url-parsing-security)
+explains why a parsed URL needs additional validation.
+
+The [Wayback availability API](https://archive.org/help/wayback_api.php)
+documents an empty snapshot object for a missing or inaccessible capture.
+The checker treats a malformed response as inconclusive. A missing snapshot
+alone cannot establish whether a page ever existed.
+
+The parser supports a subset of [GitHub footnotes](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#footnotes)
+and follows the [CommonMark fence rules](https://spec.commonmark.org/0.31.2/#fenced-code-blocks)
+for delimiter type and length. [Regression cases](../tests/test_citation_workflows.py)
+cover the supported syntax, date checks, network errors and citation index.
+
 ## Upstream baseline
 
 In hundreds of blind evaluations with Gemini 4 models, judges preferred output

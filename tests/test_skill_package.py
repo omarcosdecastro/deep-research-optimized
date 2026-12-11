@@ -112,6 +112,9 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text())["version"], version, path)
         for path in MARKETPLACES:
             data = json.loads(path.read_text())
+            if "metadata" in data:
+                self.assertEqual(data["metadata"]["version"], version, path)
+            self.assertTrue(data["plugins"], path)
             for plugin in data["plugins"]:
                 self.assertEqual(plugin["version"], version, path)
         yaml_text = (SKILL_DIR / "agents" / "openai.yaml").read_text()

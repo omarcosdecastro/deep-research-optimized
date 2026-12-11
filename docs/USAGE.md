@@ -72,18 +72,50 @@ python3 skills/deep-research/scripts/check_citations.py report.md --strict
 The [template](../skills/deep-research/references/report-template.md)
 uses numeric markers such as `[1]` or `[[1]](https://example.org/paper)`.
 Give each entry under `## Sources` an HTTP(S) URL and a date in `YYYY-MM-DD`
-format. The checker accepts Markdown reference definitions and ranges of up
-to 50 citations per marker.
+format outside the URL. The checker accepts Markdown reference definitions,
+numeric footnotes such as `[^1]` with a single-line `[^1]:` definition, and
+ascending ranges of up to 50 citations. Use one numbering sequence across
+formats. Keep links and inline code on one line.
+
+### Trace a source back to the report
+
+Pass `-` to read from standard input. This example needs no network connection.
+
+```sh
+python3 skills/deep-research/scripts/check_citations.py - --json <<'REPORT'
+The first finding [^1].
+A second finding cites the same source [^1].
+
+[^1]: Example — https://example.org/paper — 2026-01-01
+REPORT
+```
+
+The `citations` array in the output links source 1 on line 4 to both findings.
+
+```json
+{"number": 1, "source_line": 4, "cited_lines": [1, 2]}
+```
+
+A missing entry has a null `source_line`. An unused entry has an empty
+`cited_lines` list. Line numbers start at 1. A citation repeated on one line
+appears once for that line.
+
+### Checker options
 
 | Option | What it does |
 | --- | --- |
 | `--strict` | Treat warnings as errors. |
-| `--json` | Print counts, issues with line numbers, and any URL results as JSON. |
+| `--json` | Print the summary, issues, citation index and URL results as JSON. |
 | `--check-urls` | Make HTTP requests. Report `LIVE`, `DEAD`, `BLOCKED`, or `UNKNOWN`. |
+| `--max-urls N` | Check the first N distinct URLs in sorted order. The default is 200. The remaining URLs appear as `SKIPPED` with a coverage warning. |
+| `--workers N` | Run 1 to 32 concurrent URL checks. The default is 8. |
+| `--timeout N` | Set a socket timeout in seconds, greater than 0 and at most 3600. The default is 10. DNS and retries can add time. |
 | `--wayback` | With URL checks enabled, send dead URLs that still resolve to public addresses to the Internet Archive. Report `STALE` when a snapshot exists or `LIKELY_HALLUCINATED` when the service returns no snapshot. |
 
 The checker exits with status 0 for a clean result, 1 for errors, and 2 for
-invalid input. It reads UTF-8 files up to 5,000,000 bytes. The URL result
+invalid input. It reads up to 5,000,000 bytes of UTF-8 from a file or pipe.
+Keep `citation_http.py` beside `check_citations.py` if you copy the scripts.
+The URL result
 describes reachability. Assess claim support against the source text.
 See the [security policy](../SECURITY.md) before checking URLs in a report
 from an untrusted source.

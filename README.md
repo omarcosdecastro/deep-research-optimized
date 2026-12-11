@@ -5,16 +5,16 @@ workflow for testing a hypothesis, comparing options, or reviewing a field.
 Each material finding records the source passage, where it appears, and what
 it supports.
 
-[Read the example report](docs/example-report.md) · [Try the checker](#try-the-checker) · [Install the skill](#install-the-skill)
+[Read the example report](docs/example-report.md) · [Try the checker](#quick-start) · [Install the skill](#install-the-skill)
 
 ![A cited claim leads to a marked source passage and a note about the limits of the evidence.](docs/assets/banner.svg)
 
 [![CI workflow status](https://github.com/omarcosdecastro/deep-research-optimized/actions/workflows/ci.yml/badge.svg)](https://github.com/omarcosdecastro/deep-research-optimized/actions/workflows/ci.yml)
 
-## What a research report gives you
+## How it works
 
 The [example report on citation reliability](docs/example-report.md) records
-a study's headline result and an inconsistency in the same preprint. You can
+a study's headline result and the limits of its evidence. You can
 read the claim, follow its reference, and see where the evidence stops.
 
 | Check | What you can inspect |
@@ -24,11 +24,11 @@ read the claim, follow its reference, and see where the evidence stops.
 | Claim support | The agent compares the claim with the cited passage and records the limits of the evidence. |
 
 The workflow counts mirrors as one source and preserves disagreements, blocked
-sources, and unanswered questions under **Unresolved**. The Python checker
-handles citation integrity and optional URL requests. The agent assesses what
-the source says.
+sources, and unanswered questions under **Unresolved**.
 
-## Try the checker
+<a name="try-the-checker"></a>
+
+## Quick start
 
 With Git and Python 3.11+, check the included report from a fresh clone.
 
@@ -42,8 +42,17 @@ python3 skills/deep-research/scripts/check_citations.py docs/example-report.md -
 4 sources, 4 cited, 0 errors, 0 warnings
 ```
 
-This check runs offline. For URL requests, JSON output, and report formatting,
-see the [usage guide](docs/USAGE.md#check-a-markdown-report).
+This check runs offline. To trace a citation back to every line that uses it,
+pipe a Markdown report into the checker and inspect the JSON citation index.
+
+```sh
+python3 skills/deep-research/scripts/check_citations.py - --json < docs/focused-investigation.md
+```
+
+The [SQLite investigation](docs/focused-investigation.md) shows what happens
+when two connections try to write to one database. You can repeat the check
+with Python. See the [usage guide](docs/USAGE.md#check-a-markdown-report)
+for URL checks and supported Markdown formats.
 
 ## Install the skill
 
@@ -90,10 +99,19 @@ flowchart TD
 
 </details>
 
+## Limitations
+
+The checker can confirm that a link responds. To check whether a source
+supports a claim, the agent must read the cited passage. When the passage
+is unavailable, the agent records the pair as `UNVERIFIED`.
+
+The studies in the [design notes](docs/EVIDENCE.md) informed the workflow.
+This version has no comparative benchmark.
+
 ## Project notes
 
 - [Read the skill](skills/deep-research/SKILL.md) and its [report template](skills/deep-research/references/report-template.md).
-- [See the sources behind the design](docs/EVIDENCE.md) and the [changes from upstream](docs/DEEP_RESEARCH_CHANGES.md). This version has no comparative benchmark.
+- [See what changed from the upstream skill](docs/DEEP_RESEARCH_CHANGES.md).
 - [Read the changelog](CHANGELOG.md), [report a failed run](CONTRIBUTING.md), or [report a vulnerability privately](SECURITY.md).
 
 [Apache License 2.0](LICENSE). Maintained by Marcos de Castro
