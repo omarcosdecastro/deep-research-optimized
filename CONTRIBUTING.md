@@ -43,6 +43,27 @@ The most useful report is a research run that went wrong. Include:
 - **Bump versions together.** `SKILL.md`, `agents/openai.yaml` and every
   plugin manifest carry the same version. The tests fail when they differ.
 
+## Optional repository checks
+
+The Python checker and skill work without RepoKeel. To review repository
+changes with the pinned [RepoKeel checkout](https://github.com/omarcosdecastro/repokeel/tree/bb1d907b1a76643756743172fec4c0b11140cf77),
+run these commands from a trusted Git clone with Node.js 20 or later.
+
+```sh
+git submodule update --init -- tools/repokeel
+node tools/repokeel/bin/readme-check.mjs --path . --strict
+```
+
+For the full audit, use pnpm 10.33.0 to link the workspace packages.
+
+```sh
+pnpm --dir tools/repokeel install --frozen-lockfile --offline --ignore-scripts
+node tools/repokeel/packages/cli/bin/repokeel.js audit --path .
+```
+
+RepoKeel reports submodules separately in its sharing checks. Inspect the
+pinned checkout on its own before sharing changes to that dependency.
+
 ## License
 
 By contributing, you agree that your contribution is licensed under the
