@@ -6,6 +6,8 @@ All notable changes to this project. The format follows
 
 ## [Unreleased]
 
+- Test on macOS and Windows in CI, as well as Linux.
+
 ## [3.3.0] - 2026-12-16
 
 Reports that passed 3.2.1 can fail this version, because the checker now sees

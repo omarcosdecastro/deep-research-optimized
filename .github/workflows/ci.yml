@@ -12,10 +12,12 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
         python-version: ["3.11", "3.14"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,3 +30,16 @@ jobs:
         run: python -W error::ResourceWarning -m unittest discover -s tests -v
       - name: Check example report
         run: python skills/deep-research/scripts/check_citations.py docs/example-report.md --strict
+
+  # One stable name for branch protection, whatever the matrix contains.
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every test job to succeed
+        env:
+          RESULT: ${{ needs.test.result }}
+        run: test "$RESULT" = success
