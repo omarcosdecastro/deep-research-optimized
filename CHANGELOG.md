@@ -6,6 +6,39 @@ All notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-16
+
+Reports that passed 3.2.1 can fail this version, because the checker now sees
+citations it used to skip.
+
+### Security
+
+- Connect only to the address that passed the public-address check. A DNS answer that changed between the check and the connection could reach a private host.
+- Treat IPv6 addresses that wrap a private IPv4 address, such as NAT64, as private.
+- Stop a URL check after three times `--timeout`. A server that sent headers slowly could hold a worker far longer.
+- Close redirect responses without reading their bodies.
+- Bound line length, URL length and total citations, so a hostile report cannot stall the checker.
+- Reject invisible and control characters in URLs.
+
+### Fixed
+
+- Report a missing source cited as `[1; 9]`, `[9, p. 5]` or a link with escaped brackets, or cited after the source list.
+- Ignore source lists and markers inside HTML comments. Warn when a comment or code fence never closes.
+- Report citation tokens left by assistant tools, and named footnotes.
+- Read `[1]–[3]` as a range.
+- Read wrapped source entries, `1)` lists, numbered or combined headings, and source headings in more languages.
+- Check every URL in a source entry. Strip Markdown and CJK punctuation around it.
+- Compare percent-encoded and internationalized URLs correctly. Keep `?ref=` values and `#/` routes distinct.
+- Report `UNKNOWN` when DNS is unavailable. An offline machine used to mark every source `DEAD`.
+- Report `UNKNOWN` when a deep link redirects to the site root.
+- Exit without a traceback when the reader closes the pipe or the terminal cannot encode a URL.
+
+### Added
+
+- A `future_date` warning, and an `unlisted_url` note for body URLs that the source list omits. Notes never fail a run.
+- Skill rules for private data in queries, instructions inside track packets, and moved pages.
+- `scripts/citation_parse.py`. Copy the whole `scripts/` directory when you update.
+
 ## [3.2.1] - 2026-12-11
 
 - Check more home path formats in the package tests without triggering a false alarm in the test source.
@@ -96,7 +129,8 @@ its source.
   [`google-gemini/demolab`](https://github.com/google-gemini/demolab) at
   commit `6a5e364`.
 
-[Unreleased]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.2.1...HEAD
+[Unreleased]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.3.0...HEAD
+[3.3.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.2.1...v3.3.0
 [3.2.1]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.2.0...v3.2.1
 [3.2.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/omarcosdecastro/deep-research-optimized/releases/tag/v3.1.0

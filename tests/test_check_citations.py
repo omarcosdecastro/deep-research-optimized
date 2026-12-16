@@ -24,6 +24,8 @@ assert spec.loader is not None
 # dataclasses resolve string annotations through sys.modules (Python 3.11-3.13).
 sys.modules[spec.name] = cc
 spec.loader.exec_module(cc)
+cp = sys.modules["citation_parse"]
+ch = sys.modules["citation_http"]
 
 GOOD = """# Report
 
@@ -74,8 +76,8 @@ class ParseTests(unittest.TestCase):
         self.assertIn("duplicate_source", codes(cc.parse(text)))
 
     def test_arxiv_versions_are_one_page(self) -> None:
-        self.assertEqual(cc.canonical_url("https://arxiv.org/pdf/2604.03173v2.pdf"),
-                         cc.canonical_url("https://arxiv.org/abs/2604.03173"))
+        self.assertEqual(cp.canonical_url("https://arxiv.org/pdf/2604.03173v2.pdf"),
+                         cp.canonical_url("https://arxiv.org/abs/2604.03173"))
 
     def test_link_mismatch(self) -> None:
         text = "A [[1]](https://other.example/x)\n\n## Sources\n[1] X — https://a.example/x — 2026-01-01\n"
@@ -110,8 +112,8 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(report.sources[1].url, "https://en.wikipedia.org/wiki/Foo_(bar)")
 
     def test_huge_range_is_not_expanded(self) -> None:
-        self.assertEqual(cc.expand("1-100000"), [])
-        self.assertEqual(cc.expand("2, 4-6"), [2, 4, 5, 6])
+        self.assertEqual(cp.expand("1-100000"), [])
+        self.assertEqual(cp.expand("2, 4-6"), [2, 4, 5, 6])
 
     def test_invalid_groups_and_long_identifiers_report_errors(self) -> None:
         very_long = "9" * 4_301
@@ -194,7 +196,7 @@ class NetworkTests(unittest.TestCase):
         self.assertEqual(cc.fetch_status("ftp://example.org/x", 5, False)[0], "DEAD")
 
     def test_wayback_does_not_send_private_urls(self) -> None:
-        with mock.patch.object(cc.urllib.request, "urlopen") as open_url:
+        with mock.patch.object(ch.urllib.request, "urlopen") as open_url:
             self.assertIsNone(cc.wayback_has_snapshot(self.base + "/missing", 5))
         open_url.assert_not_called()
 
