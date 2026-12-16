@@ -15,8 +15,9 @@ Include the affected file, the steps to reproduce, and the impact you expect.
   around this rule is in scope.
 - **`scripts/check_citations.py`.** The script reads a local Markdown file or standard input.
   Use offline checks for untrusted reports. With `--check-urls`, the checker
-  applies a public-address check before requests and redirects by default.
-  Name resolution can change between a check and the actual connection.
+  connects only to public addresses by default, including after redirects.
+  It checks the same address it connects to. With a proxy configured, the
+  proxy resolves the name, so that guarantee does not apply.
   Run untrusted URL checks in an environment with network isolation.
   `--allow-private-hosts` opts into requests to private addresses.
 
@@ -25,6 +26,7 @@ Include the affected file, the steps to reproduce, and the impact you expect.
 - It does not install packages, run code from researched repositories, or
   store credentials.
 - The offline checker processes the report locally. An online check sends HTTP
-  requests to the cited sites. With `--wayback`, it also sends dead URLs that
+  requests to the cited sites. When a host does not resolve, the checker
+  looks up `example.com` to tell a missing host from a DNS outage. With `--wayback`, it also sends dead URLs that
   still resolve to public addresses to `archive.org`. Review the URLs for
   sensitive data before using either option.

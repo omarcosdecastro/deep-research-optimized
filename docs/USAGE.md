@@ -74,8 +74,17 @@ uses numeric markers such as `[1]` or `[[1]](https://example.org/paper)`.
 Give each entry under `## Sources` an HTTP(S) URL and a date in `YYYY-MM-DD`
 format outside the URL. The checker accepts Markdown reference definitions,
 numeric footnotes such as `[^1]` with a single-line `[^1]:` definition, and
-ascending ranges of up to 50 citations. Use one numbering sequence across
-formats. Keep links and inline code on one line.
+ascending ranges of up to 50 citations. A marker can carry a locator, as in
+`[1, p. 5]`. Use one numbering sequence across formats. Keep links and inline
+code on one line, and lines under 20,000 characters.
+
+The checker reads `[2024]` or `[0, 1]` in prose as citations. Put bracketed
+numbers that are not citations in inline code. HTML comments and fenced code
+are not checked.
+
+A URL in the body that the source list omits appears as an `unlisted_url`
+note. Notes never change the exit status, even with `--strict`. URL checks
+cover the source list only.
 
 ### Trace a source back to the report
 
@@ -109,13 +118,13 @@ appears once for that line.
 | `--check-urls` | Make HTTP requests. Report `LIVE`, `DEAD`, `BLOCKED`, or `UNKNOWN`. |
 | `--max-urls N` | Check the first N distinct URLs in sorted order. The default is 200. The remaining URLs appear as `SKIPPED` with a coverage warning. |
 | `--workers N` | Run 1 to 32 concurrent URL checks. The default is 8. |
-| `--timeout N` | Set a socket timeout in seconds, greater than 0 and at most 3600. The default is 10. DNS and retries can add time. |
+| `--timeout N` | Set a socket timeout in seconds, greater than 0 and at most 3600. The default is 10. One URL can use up to three times this value. DNS lookups can add time. |
 | `--wayback` | With URL checks enabled, send dead URLs that still resolve to public addresses to the Internet Archive. Report `STALE` when a snapshot exists or `LIKELY_HALLUCINATED` when the service returns no snapshot. |
 
 The checker exits with status 0 for a clean result, 1 for errors, and 2 for
 invalid input. It reads up to 5,000,000 bytes of UTF-8 from a file or pipe.
-Keep `citation_http.py` beside `check_citations.py` if you copy the scripts.
-The URL result
-describes reachability. Assess claim support against the source text.
+Keep the three files in `scripts/` together if you copy them.
+`UNKNOWN` covers server errors, DNS outages and deep links that redirect to
+the site root. The URL result describes reachability. Assess claim support against the source text.
 See the [security policy](../SECURITY.md) before checking URLs in a report
 from an untrusted source.

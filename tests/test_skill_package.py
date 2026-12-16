@@ -4,10 +4,12 @@
 """Package checks: Agent Skills spec limits, version parity, links, portability."""
 from __future__ import annotations
 
+import ast
 import json
 import os
 import re
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -118,21 +120,35 @@ class PackageTests(unittest.TestCase):
         _, meta, _ = frontmatter(SKILL_MD)
         version = unquote(meta["version"])
         for path in MANIFESTS:
-            self.assertEqual(json.loads(path.read_text())["version"], version, path)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["version"], version, path)
         for path in MARKETPLACES:
-            data = json.loads(path.read_text())
+            data = json.loads(path.read_text(encoding="utf-8"))
             if "metadata" in data:
                 self.assertEqual(data["metadata"]["version"], version, path)
             self.assertTrue(data["plugins"], path)
             for plugin in data["plugins"]:
                 self.assertEqual(plugin["version"], version, path)
-        yaml_text = (SKILL_DIR / "agents" / "openai.yaml").read_text()
+        yaml_text = (SKILL_DIR / "agents" / "openai.yaml").read_text(encoding="utf-8")
         self.assertIn(f'version: "{version}"', yaml_text)
-        self.assertIn(f"## [{version}]", (ROOT / "CHANGELOG.md").read_text())
+        self.assertIn(f"## [{version}]", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+        self.assertIn(f"\n- {version} ", SKILL_MD.read_text(encoding="utf-8"), "add a Version Baseline entry")
+        agent = (SKILL_DIR / "scripts" / "citation_http.py").read_text(encoding="utf-8")
+        self.assertIn(f"citation-check/{version.rpartition('.')[0]})", agent)
+
+    def test_scripts_use_the_standard_library_only(self) -> None:
+        scripts = list((SKILL_DIR / "scripts").glob("*.py"))
+        allowed = sys.stdlib_module_names | {path.stem for path in scripts}
+        for path in scripts:
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                names = [alias.name for alias in node.names] if isinstance(node, ast.Import) else []
+                if isinstance(node, ast.ImportFrom):
+                    names = [node.module or ""]
+                for name in names:
+                    self.assertIn(name.split(".")[0], allowed, path.name)
 
     def test_manifest_names(self) -> None:
         for path in MANIFESTS + MARKETPLACES:
-            self.assertEqual(json.loads(path.read_text())["name"], "deep-research-optimized", path)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["name"], "deep-research-optimized", path)
 
     def test_relative_links_resolve(self) -> None:
         link = re.compile(r"\]\(([^)\s]+)\)|src=\"([^\"]+)\"")

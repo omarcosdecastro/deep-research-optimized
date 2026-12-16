@@ -43,6 +43,14 @@ and follows the [CommonMark fence rules](https://spec.commonmark.org/0.31.2/#fen
 for delimiter type and length. [Regression cases](../tests/test_citation_workflows.py)
 cover the supported syntax, date checks, network errors and citation index.
 
+## Hostile input in 3.3.0
+
+This release started from an attack on 3.2.1. Reports with a missing source
+passed in several formats, and a local test server received a request that the
+public-address check should have blocked. [Regression cases](../tests/test_hostile_input.py)
+reproduce both groups. OWASP's [SSRF guidance](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
+describes the DNS change that the second group uses.
+
 ## Upstream baseline
 
 In hundreds of blind evaluations with Gemini 4 models, judges preferred output

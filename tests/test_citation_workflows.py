@@ -13,9 +13,9 @@ import unittest
 from unittest import mock
 
 if __package__:
-    from .test_check_citations import SCRIPT, cc, codes
+    from .test_check_citations import SCRIPT, cc, codes, cp
 else:
-    from test_check_citations import SCRIPT, cc, codes
+    from test_check_citations import SCRIPT, cc, codes, cp
 
 
 def report(body: str, url: str = "https://example.org/a", date: str = "2024-02-29") -> str:
@@ -55,7 +55,7 @@ class MarkdownTests(unittest.TestCase):
         first = "https://example.org:8443/a"
         second = "https://example.org:9443/a"
         self.assertIn("link_mismatch", codes(cc.parse(report(f"Claim [[1]]({first}).", second))))
-        self.assertEqual(cc.canonical_url("https://example.org:443/a"), cc.canonical_url("https://example.org/a"))
+        self.assertEqual(cp.canonical_url("https://example.org:443/a"), cp.canonical_url("https://example.org/a"))
         self.assertEqual(cc.parse(report("[1]", "HTTPS://EXAMPLE.ORG/a")).issues, [])
 
     def test_date_must_be_real_and_outside_the_url(self):
