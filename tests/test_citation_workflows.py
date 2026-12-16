@@ -82,7 +82,7 @@ class MarkdownTests(unittest.TestCase):
 class PipelineTests(unittest.TestCase):
     def test_report_skeleton_and_examples_are_checkable(self):
         root = SCRIPT.parents[3]
-        template = (SCRIPT.parents[1] / "references/report-template.md").read_text()
+        template = (SCRIPT.parents[1] / "references/report-template.md").read_text(encoding="utf-8")
         skeleton = template.split("```markdown\n", 1)[1].split("```", 1)[0]
         for data in (skeleton.encode(), (root / "docs/focused-investigation.md").read_bytes(),
                      (root / "docs/example-report.md").read_bytes()):

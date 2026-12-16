@@ -10,7 +10,7 @@ python3 -m unittest discover -s tests -v
 python3 skills/deep-research/scripts/check_citations.py docs/example-report.md --strict
 ```
 
-CI runs both on Python 3.11 and 3.14 (`.github/workflows/ci.yml`).
+CI runs both on Linux, macOS and Windows with Python 3.11 and 3.14 (`.github/workflows/ci.yml`).
 
 ## Layout
 
