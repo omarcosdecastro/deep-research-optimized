@@ -12,6 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 
 from citation_http import parse_http_url, request_url
+from paper_identity import Paper, article_key, compatible
 
 MAX_RANGE = 50
 MAX_CITATION_DIGITS = 18
@@ -86,6 +87,7 @@ class Report:
     cited_lines: dict[int, list[int]] = field(default_factory=dict)
     # Markers inside the source list. They need an entry but do not count as use.
     mentioned: dict[int, int] = field(default_factory=dict)
+    article_groups: dict[str, list[dict]] = field(default_factory=dict)
 
     def add(self, level: str, code: str, detail: str, line: int = 0) -> None:
         self.issues.append(Issue(level, code, detail, line))
@@ -268,11 +270,22 @@ def parse(text: str) -> Report:
     return report
 
 
+def source_key(url: str) -> Paper | str:
+    article = article_key(url)
+    if article is not None:
+        return article
+    key = canonical_url(url)
+    fragment = urllib.parse.urlsplit(url).fragment
+    if fragment.startswith("page="):
+        return f"{key}#{fragment}"
+    return key
+
+
 def scan_body(report: Report, body: list[tuple[int, str, bool]]) -> None:
     # Keep only a per-report cache. Repeated citations often target the same long URL.
-    comparison_key = lru_cache(maxsize=256)(canonical_url)
+    comparison_key = lru_cache(maxsize=256)(source_key)
     listed_keys = {comparison_key(url) for source in report.sources.values() for url in source.urls}
-    unlisted: set[str] = set()
+    unlisted: set[Paper | str] = set()
     total = 0
 
     def cite(cited: int, number: int, in_sources: bool) -> None:
@@ -299,7 +312,8 @@ def scan_body(report: Report, body: list[tuple[int, str, bool]]) -> None:
                 report.add("error", "invalid_url", f"[{cited}] has an invalid inline URL", number)
                 continue
             listed = report.sources.get(cited)
-            if listed and listed.urls and comparison_key(inline_url) not in map(comparison_key, listed.urls):
+            if listed and listed.urls and not any(
+                    compatible(comparison_key(inline_url), comparison_key(url)) for url in listed.urls):
                 report.add("error", "link_mismatch",
                            f"[{cited}] destination differs from the URL on line {listed.line}", number)
         scan = CLICKABLE.sub(" ", scan)
@@ -366,14 +380,22 @@ def check_consistency(report: Report, has_text: bool) -> None:
     for cited, line in sorted({**report.mentioned, **report.cited}.items()):
         if report.sources and cited not in report.sources:
             report.add("error", "missing_source", f"[{cited}] is cited but not listed", line)
-    seen: dict[str, int] = {}
+    seen: dict[Paper | str, int] = {}
     for number, source in sorted(report.sources.items()):
         if number not in report.cited:
             report.add("warning", "uncited_source", f"[{number}] is listed but never cited", source.line)
         if not source.url:
             continue
-        key = canonical_url(source.url)
+        key = source_key(source.url)
+        if isinstance(key, Paper):
+            group = report.article_groups.setdefault(key.work, [])
+            group.append(dict(number=number, url=source.url, revision=key.revision, page=key.page))
+            if len(group) == 2:
+                report.add("note", "related_article",
+                           f"{key.work} appears more than once. Compare revisions and count one origin.",
+                           source.line)
         if key in seen:
-            report.add("error", "duplicate_source", f"[{number}] and [{seen[key]}] are the same page", source.line)
+            reason = "repeat the same article locator" if isinstance(key, Paper) else "are the same page"
+            report.add("error", "duplicate_source", f"[{number}] and [{seen[key]}] {reason}", source.line)
         else:
             seen[key] = number

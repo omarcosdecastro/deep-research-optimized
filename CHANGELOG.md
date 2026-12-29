@@ -6,7 +6,43 @@ All notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [3.10.0] - 2026-12-29
+
 - Test on macOS and Windows in CI, as well as Linux.
+- Group arXiv, alphaXiv and arXiv DOI views in JSON. Keep distinct revisions and pages, and flag repeated locators.
+- Check clickable citations for conflicting revisions and pages. Preserve page fragments on other documents.
+- Record search filters and missing experiment inputs when reviewing research.
+
+## [3.9.0] - 2026-12-24
+
+- Prioritize critical decisions, bound calls and resume within one trusted batch. File replay cannot approve evidence.
+
+## [3.8.0] - 2026-12-22
+
+- Route intact outside-grammar cases to two host reviewers. Keep screening, votes and unresolved cases.
+
+## [3.7.0] - 2026-12-22
+
+- Check directional paraphrases in English and Brazilian Portuguese. Preserve
+  the literal quote gate and report the reason `paraphrase` for inferred support.
+
+## [3.6.0] - 2026-12-22
+
+- Extend offline evidence parsing for bilingual technical noun phrases, year-first
+  comparisons, percentage words, version ranges and named members of lists.
+  Do not treat a missing list member as an explicit denial.
+
+## [3.5.0] - 2026-12-22
+
+- Check simple English and Brazilian Portuguese statements against the cited passage
+  with [semantic review](skills/deep-research/references/snapshot-review.md#statement-review).
+  Recognized disagreements can now fail strict snapshot checks. Reports without
+  snapshots keep their previous behavior.
+
+## [3.4.0] - 2026-12-19
+
+- Check quotations and flag possible republications offline with the optional
+  [snapshot file](skills/deep-research/references/snapshot-review.md). Existing invocations retain their output.
 
 ## [3.3.0] - 2026-12-16
 
@@ -131,7 +167,13 @@ its source.
   [`google-gemini/demolab`](https://github.com/google-gemini/demolab) at
   commit `6a5e364`.
 
-[Unreleased]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.3.0...HEAD
+[Unreleased]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.9.0...HEAD
+[3.9.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.8.0...v3.9.0
+[3.8.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.7.0...v3.8.0
+[3.7.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.6.0...v3.7.0
+[3.6.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.5.0...v3.6.0
+[3.5.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.4.0...v3.5.0
+[3.4.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.3.0...v3.4.0
 [3.3.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.2.1...v3.3.0
 [3.2.1]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.2.0...v3.2.1
 [3.2.0]: https://github.com/omarcosdecastro/deep-research-optimized/compare/v3.1.0...v3.2.0

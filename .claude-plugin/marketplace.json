@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "An Agent Skill for focused investigations and parallel reviews, with evidence tied to claims and a Markdown citation checker.",
-    "version": "3.3.0"
+    "version": "3.10.0"
   },
   "plugins": [
     {
       "name": "deep-research-optimized",
       "description": "An Agent Skill for focused investigations and parallel reviews, with evidence tied to claims and a Markdown citation checker.",
-      "version": "3.3.0",
+      "version": "3.10.0",
       "source": "./"
     }
   ]

@@ -34,8 +34,10 @@ from pathlib import Path
 # Resolve the bundled helpers even with isolated Python or a file-based module loader.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
+    import agent_review
     from citation_http import fetch_status, wayback_has_snapshot
     from citation_parse import Report, parse
+    from citation_snapshots import check_snapshots
 finally:
     sys.path.pop(0)
 
@@ -94,6 +96,9 @@ def summary(report: Report) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check citation integrity in a Markdown report.")
     parser.add_argument("report", help="Markdown file or - for standard input")
+    parser.add_argument("--snapshots", type=Path, help="compare cited source text from local JSON")
+    parser.add_argument("--semantic", action="store_true",
+                        help="require supported statement and quotation pairs with --snapshots")
     parser.add_argument("--check-urls", action="store_true", help="request each URL (network)")
     parser.add_argument("--wayback", action="store_true", help="ask archive.org about DEAD URLs")
     parser.add_argument("--strict", action="store_true", help="treat warnings as errors")
@@ -103,7 +108,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-urls", type=int, default=200)
     parser.add_argument("--allow-private-hosts", action="store_true",
                         help="also request loopback and private-network hosts")
+    agent_review.arguments(parser)
     args = parser.parse_args(argv)
+    if (args.review_queue or args.review_votes) and not args.semantic:
+        parser.error("review requires --semantic")
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="backslashreplace")  # a terminal may not encode every URL
@@ -114,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--workers must be between 1 and 32")
     if args.max_urls <= 0:
         parser.error("--max-urls must be positive")
+    if args.semantic and not args.snapshots:
+        parser.error("--semantic requires --snapshots")
     if args.wayback and not args.check_urls:
         parser.error("--wayback requires --check-urls")
 
@@ -133,6 +143,22 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     report = parse(text)
+    extra = {}
+    if args.snapshots:
+        try:
+            reviewer = agent_review.Review(args) if args.review_queue or args.review_votes else None
+            extra["snapshots"] = check_snapshots(report, text, args.snapshots, semantic=args.semantic,
+                                                 reviewer=reviewer)
+            if reviewer:
+                reviewer.finish()
+        except (ValueError, OSError, RecursionError) as error:
+            print(f"error: invalid snapshots: {error}", file=sys.stderr)
+            return 2
+        if not args.json:
+            checks = extra["snapshots"]
+            print(f"{len(checks['snapshot_sha256'])} snapshots, {len(checks['quotes'])} direct quotes, "
+                  f"{len(checks['pairs'])} pairs to review, "
+                  f"{sum('support' in q for q in checks['quotes'])} statement checks. Review context manually.")
     if args.check_urls:
         check_urls(report, args.timeout, args.workers, args.max_urls, args.wayback, args.allow_private_hosts)
     if args.strict:
@@ -141,13 +167,15 @@ def main(argv: list[str] | None = None) -> int:
                 issue.level = "error"
     result = summary(report)
     if args.json:
+        if report.article_groups:
+            extra["article_groups"] = report.article_groups
         citations = [
             {"number": n, "source_line": report.sources[n].line if n in report.sources else None,
              "cited_lines": report.cited_lines.get(n, [])}
             for n in sorted(report.sources.keys() | report.cited.keys())
         ]
         json.dump({"summary": result, "issues": [asdict(i) for i in report.issues],
-                   "urls": report.url_status, "citations": citations}, sys.stdout, indent=2)
+                   "urls": report.url_status, "citations": citations, **extra}, sys.stdout, indent=2)
         print()
     else:
         for issue in report.issues:
