@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from functools import lru_cache
 
-USER_AGENT = "Mozilla/5.0 (compatible; citation-check/3.3)"
+USER_AGENT = "Mozilla/5.0 (compatible; citation-check/3.10)"
 NETWORK_ERRORS = (OSError, http.client.HTTPException, ValueError, OverflowError)
 MAX_URL_CHARS = 4096
 # One URL can take a HEAD, a GET and redirects. This bounds all of them together.

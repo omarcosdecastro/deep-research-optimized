@@ -24,6 +24,18 @@ Rules:
 - For a preprint, cite the version you read (for example `v2`).
 - For a repository, add the last push date and the archived flag to the source line.
 
+### When several results point to one paper
+
+Record the index, query, date range and sort order. Hold the range and order fixed when retrying a query. Log any deliberate change. Two indexes can return the same study.
+
+Use a stable identifier to group views. A matching title alone cannot establish identity. Check the publisher record before joining a preprint to a journal article. Keep corrections visible. Read the relevant passage in each revision before transferring a claim.
+
+The offline checker groups the first URL of each source by arXiv ID across arXiv, alphaXiv and arXiv DOI links. In JSON, `article_groups` maps each recognized ID to source numbers, original URLs, revisions and PDF pages. A missing revision stays unknown. Other links on a source line remain available for link checks.
+
+- If two entries repeat the same ID, revision and page, consolidate the markers under one number. Retain alternate URLs on that source line.
+- If v1 reports a result on page 2 and v2 changes it on page 6, keep both entries. Explain the change. Count one origin.
+- For an experimental result, record the code revision, data version and missing inputs. Distinguish a metric read from a log from a result you reproduced.
+
 ## 2. Recency Rules
 
 - **Volatile facts** (benchmarks, prices, tools, releases, model versions, leaderboards): use sources from the last 18 months, with explicit publication or access dates.

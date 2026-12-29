@@ -19,7 +19,7 @@ read the claim, follow its reference, and see where the evidence stops.
 
 | Check | What you can inspect |
 | --- | --- |
-| Citation integrity | The marker points to a listed source. The checker flags missing and duplicate entries. |
+| Citation integrity | The marker points to a listed source. The checker flags missing and duplicate entries. It groups arXiv and alphaXiv views of one paper while keeping distinct revisions and pages. |
 | URL status | The checker can request each cited URL and report whether it responds or blocks access. |
 | Claim support | The agent compares the claim with the cited passage and records the limits of the evidence. |
 

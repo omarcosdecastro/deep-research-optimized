@@ -6,6 +6,12 @@ designing investigations, and the package format.
 Research began on 2026-11-29. arXiv entries are preprints. The focused
 investigation and evidence-verdict references were reviewed on 2026-12-07.
 
+## Article identity and reproducibility
+
+Reviewed on 2026-12-29. OpenResearch’s [discovery code](https://github.com/alphaXiv/OpenResearch/blob/98dc88ba81467a23c8443ae65d7b98b6768fc9d0/crates/orx/src/commands/discover.rs#L30-L41) shows how two search routes can share an index. Its [literature workflow](https://github.com/alphaXiv/OpenResearch/blob/98dc88ba81467a23c8443ae65d7b98b6768fc9d0/shipped-prompts/skills/orx-lit-review/SKILL.md#L20-L80) informed the search log and full-text checks. Its [experiment inventory](https://github.com/alphaXiv/OpenResearch/blob/98dc88ba81467a23c8443ae65d7b98b6768fc9d0/crates/orx/demo/nanochat/evidence/README.md#L13-L21) distinguishes recorded results from available inputs.
+
+[OpenAlex matching](https://help.openalex.org/data/works/matching/) and [Cochrane chapter 5](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05) inform the distinction between records and independent evidence. Compare [arXiv](https://arxiv.org/abs/1706.03762), [alphaXiv](https://www.alphaxiv.org/abs/1706.03762) and the [arXiv DOI](https://doi.org/10.48550/arXiv.1706.03762). The checker groups recognized identifiers offline. It cannot establish which revision a reader saw from an unversioned link.
+
 ## Sources and the rules they shaped
 
 | Source | What it measured | Rule in the skill |
@@ -69,3 +75,56 @@ would be a welcome contribution.
   improves citation accuracy.
 - The URL checker cannot detect a real page cited for a claim it does not
   contain. Step 6 handles that with a claim-support spot check.
+
+## Snapshot review in 3.4.0
+
+The [RustXNG independence analysis](https://github.com/RustXNG/RustXNG/blob/be8d73bcd6f341cff9a3bd05020f7ef9449ef57e/src/evidence/independence.rs#L47-L104)
+and [quotation checks](https://github.com/RustXNG/RustXNG/blob/be8d73bcd6f341cff9a3bd05020f7ef9449ef57e/src/evidence/quote.rs#L142-L165)
+informed two independent checks. This implementation uses word sequences to flag
+possible reprints and conservative literal comparison for quotes. No upstream code
+was imported. The thresholds are uncalibrated. [Portuguese regressions](../tests/test_snapshots.py)
+exercise altered percentages, negation, diacritics and copied material.
+
+## Statement review in 3.5.0
+
+[Ontology Anything](https://github.com/gogoymh/ontology-anything/blob/83b10846861e24be0509236d3d77581564ea3875/src/pipeline/evidence_levels.rs#L198-L242)
+checks citation presence separately from negation and direction. Its
+[benchmark scorer](https://github.com/gogoymh/ontology-anything/blob/83b10846861e24be0509236d3d77581564ea3875/src/bench/accuracy.rs#L269-L289)
+also illustrates why nearby names alone cannot establish a relation.
+Our [synthetic bilingual cases](../tests/test_relation_support.py) keep quotations
+literal while changing the proposition. They exercise the local rule set and do
+not estimate accuracy on real reports. No upstream code or model is included.
+
+## Published text review in 3.6.0
+
+The [IBGE national accounts bulletin](https://ftp.ibge.gov.br/Contas_Nacionais/Contas_Nacionais_Trimestrais/Fasciculo_Indicadores_IBGE/2024/pib-vol-val_202404caderno.pdf)
+and the [US BEA second estimate](https://www.bea.gov/news/2025/gross-domestic-product-4th-quarter-and-year-2024-second-estimate)
+illustrate different placements of the year and different forms of percentage notation.
+The [AWS CloudFront FAQ](https://aws.amazon.com/pt/cloudfront/faqs/) and
+[Python SSL documentation](https://docs.python.org/3/library/ssl.html)
+illustrate protocol identifiers and minimum versions. The
+[regressions](../tests/test_relation_support.py) use original examples.
+These checks screen statements against passages. They do not measure the
+truth of the underlying claims or accuracy on documents outside this sample.
+
+### Directional paraphrases
+
+The [paired controls](../tests/test_paraphrase.py) specify the local inference
+policy. Each passage has a supported reading and a stronger or misdirected
+alternative. The [Python archive documentation](https://docs.python.org/3/library/zipfile.html)
+illustrates why an example of a module need not be the unique required module.
+These tests check the grammar. They cannot estimate accuracy on arbitrary prose.
+
+### Agent review
+
+The [review tests](../tests/test_agent_review.py) document the local consensus
+policy and its failure modes. Two votes are a conservative design choice.
+Agreement does not imply that reviewers were independent or correct.
+
+### Progressive triage
+
+[FAR's judging loop](https://github.com/zeyu-zheng/FAR/blob/c3069d00d811b47fea9ee711807589ce19c3141c/src/judge.py#L51-L112)
+motivates separating correctness from prioritization. Our stopping rule relies
+on the local two-vote consensus contract. A routine abstention cannot become
+agreement with a second vote. A negative vote still requires confirmation.
+No upstream runtime, prompts or code are imported.
